@@ -15,6 +15,8 @@
                         - technical solution search
                         - syntax and technical explain
     */
+
+    
     // Block direct URL or Get method
     if ($_SERVER["REQUEST_METHOD"] !== "POST") {
         header("Location: apply.php#form_sec");
