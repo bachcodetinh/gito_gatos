@@ -204,6 +204,38 @@ aside.benefits input.benefits-check {
   display: block;
 }
 
+/*search.php */
+.search-page {
+  margin-top: 2em;
+}
+
+/* List of matching jobs */
+.search-results {
+  max-width: 900px;
+  margin: 0 auto 2em;
+  padding: 0;
+  list-style: none;
+}
+
+/* One matching job */
+.result-card {
+  margin-bottom: 1.5em;
+  padding: 1.3em 2em 1.7em;
+  border: var(--cyan-border);
+  border-radius: var(--default-border-radius);
+  text-align: center;
+}
+
+.result-card h2 {
+  margin: 0 0 0.5em;
+  font-size: var(--subheading-font-size);
+}
+
+.result-card .apply-button {
+  margin-top: 1em;
+}
+
+
 /* Job card */
 .job-message {
   margin: 2em auto;
