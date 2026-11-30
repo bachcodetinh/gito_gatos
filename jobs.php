@@ -156,7 +156,7 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
           </ul>
         </section>
 
-        <a href="apply.php" class="apply-button">Apply now</a>
+        <a href="apply.php?job_ref=FED01" class="apply-button">Apply now</a>
       </article>
 
       <!-- JOB 2: UI Designer -->
@@ -219,7 +219,7 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
           </ul>
         </section>
 
-        <a href="apply.php" class="apply-button">Apply now</a>
+        <a href="apply.php?job_ref=UID02" class="apply-button">Apply now</a>
       </article>
 <?php
     }
