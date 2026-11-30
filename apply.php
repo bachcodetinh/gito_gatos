@@ -42,10 +42,9 @@ $db_error = '';
 // Skill list array
 $job_data = [];
 
-if (!$conn){
+if (!$conn) {
     $db_error = "no database connection";
-}            
-else{
+} else {
     $sql = "SELECT s.skill_id, s.skill_name, j.job_ref, j.title
     FROM job_skills s 
     INNER JOIN jobs j ON s.job_ref = j.job_ref
@@ -64,11 +63,11 @@ else{
                     'skills' => [],
                 ];
             };
-            if ($row['skill_id'] !== null){
+            if ($row['skill_id'] !== null) {
                 $job_data[$ref]['skills'][] = [
                     'skill_id' => $row['skill_id'],
                     'skill_name' => $row['skill_name'],
-                ];                
+                ];
             };
         }
     }
@@ -78,7 +77,7 @@ else{
 // check job ref number
 $selected_job = $valid['ref_num'] ?? $_GET['job_ref'] ?? '';
 $selected_job = trim(strtoupper($selected_job));
-$is_valid_job_ref_num = array_key_exists($selected_job,$job_data);
+$is_valid_job_ref_num = array_key_exists($selected_job, $job_data);
 
 ?>
 
@@ -338,16 +337,16 @@ $is_valid_job_ref_num = array_key_exists($selected_job,$job_data);
                             <em class="norm_text yellow">Select all that applied</em>
                             <?php foreach ($job_data[$selected_job]['skills'] as $skill): ?>
                                 <p class="norm_text cyan">
-                                    <input 
-                                            type="checkbox" 
-                                            id="skill_<?= neutral_html($skill['skill_id'])?>" 
-                                            name="skills[]" 
-                                            value="<?= neutral_html($skill['skill_id'])?>"
-                                            <?= in_array((string)$skill['skill_id'], $valid['skills'] ?? [], true) ? 'checked' : '' ?>>
-                                    <label for="skill_<?= neutral_html($skill['skill_id'])?>">
-                                        <?= neutral_html((string)$skill['skill_name'])?>
+                                    <input
+                                        type="checkbox"
+                                        id="skill_<?= neutral_html($skill['skill_id']) ?>"
+                                        name="skills[]"
+                                        value="<?= neutral_html($skill['skill_id']) ?>"
+                                        <?= in_array((string)$skill['skill_id'], $valid['skills'] ?? [], true) ? 'checked' : '' ?>>
+                                    <label for="skill_<?= neutral_html($skill['skill_id']) ?>">
+                                        <?= neutral_html((string)$skill['skill_name']) ?>
                                     </label>
-                            </p>
+                                </p>
                             <?php endforeach; ?>
                         </fieldset>
                     <?php else: ?>
@@ -355,7 +354,7 @@ $is_valid_job_ref_num = array_key_exists($selected_job,$job_data);
                     <?php endif; ?>
                 <?php else: ?>
                     <p class="norm_text cyan">Meow!<span class="yellow">No database connected.</span>
-                    Our cat chewed through the database cable. Try again later!</p>
+                        Our cat chewed through the database cable. Try again later!</p>
                 <?php endif; ?>
             </div>
 
