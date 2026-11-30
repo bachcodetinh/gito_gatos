@@ -138,6 +138,7 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
                 }
               }
             ?>
+          </ul>
         </section>
 
         <section class="job-part">
