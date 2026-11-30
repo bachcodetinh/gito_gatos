@@ -40,11 +40,45 @@ function neutral_html(string $str): string
 $db_error = '';
 
 // Skill list array
-$skill_by_job = [];
+$job_data = [];
+
+if (!$conn){
+    $db_error = "no database connection";
+}            
+else{
+    $sql = "SELECT s.skill_id, s.skill_name, j.job_ref, j.title
+    FROM job_skills s 
+    INNER JOIN jobs j ON s.job_ref = j.job_ref
+    ORDER BY j.job_ref, s.skill_id";
+    $result = mysqli_query($conn, $sql);
+    if (!$result) {
+        $db_error = "query error";
+    } elseif (mysqli_num_rows($result) == 0) {
+        $db_error = "no skill in the list";
+    } else {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $ref = $row['job_ref'];
+            if (!isset($job_data[$ref])) {
+                $job_data[$ref] = [
+                    'title' => $row['title'],
+                    'skills' => [],
+                ];
+            };
+            if ($row['skill_id'] !== null){
+                $job_data[$ref]['skills'][] = [
+                    'skill_id' => $row['skill_id'],
+                    'skill_name' => $row['skill_name'],
+                ];                
+            };
+        }
+    }
+    mysqli_close($conn);
+}
 
 // check job ref number
-$selected_job = $valid['ref_num'] ? $_GET['job_ref'] : '';
-$is_valid_job_ref_num = array_key_exists($selected_job,$skill_by_job);
+$selected_job = $valid['ref_num'] ?? $_GET['job_ref'] ?? '';
+$selected_job = trim(strtoupper($selected_job));
+$is_valid_job_ref_num = array_key_exists($selected_job,$job_data);
 
 ?>
 
@@ -180,33 +214,10 @@ $is_valid_job_ref_num = array_key_exists($selected_job,$skill_by_job);
 
     <!--Application Form Content-->
     <section id="form_sec">
-        <?php if (!$conn): ?>
-            <p class="norm_text cyan">Meow!<span class="yellow">No database connected.</span>
-                Our cat chewed through the database cable. Try again later!</p>
-        <?php else: {
-                $sql = "SELECT skill_id, job_ref, skill_name FROM job_skills ORDER BY job_ref, skill_id";
-                $result = mysqli_query($conn, $sql);
-                if (!$result) {
-                    echo "<p class='job-message'>A cat walked across the keyboard and broke the query. Debugging meow...</p>";
-                } elseif (mysqli_num_rows($result) == 0) {
-                    echo "<p class='job-message'>No positions open. We are simply too purr-fect to hire right now.</p>";
-                } else {
-                    while ($row = mysqli_fetch_assoc($result)) {
-                        // CHANGE: show your data here, for example:
-                        $skill_by_job[$row['job_ref']][] = $row;
-                    }
-                }
-                mysqli_close($conn);
-                var_dump($skill_by_job);
-            }
-        endif; ?>
-
         <h2 class="heading form cyan">Form</h2>
         <div class="yel_bar form"></div>
         <em class="norm_text cyan" style="align-self: flex-start;">Every field is required except for Other Skills</em>
         <form class="form" method="post" action="process_eoi.php" novalidate>
-
-
             <h2 class="sub_heading yellow">Personal Information</h2>
             <div id="per_inf">
                 <div class="field" id="first_name_holder">
@@ -313,127 +324,39 @@ $is_valid_job_ref_num = array_key_exists($selected_job,$skill_by_job);
             <div id="ref_num_holder">
                 <label class="norm_text yellow" for="ref_num">Job reference number</label>
                 <input class="norm_text cyan input" id="ref_num" type="text" name="ref_num"
-                    value="<?php echo neutral_html($valid['ref_num'] ?? '') ?>">
+                    value="<?php echo neutral_html($selected_job) ?>">
                 <div>
                     <p class="norm_text cyan">Front-end Developer: FED01</p>
                     <p class="norm_text cyan">UI/UX Designer: UID02</p>
                 </div>
             </div>
             <div id="skill_list">
-                <details class="norm_text cyan" id="des">
-                    <summary>
-                        <img src="Media/Apply/triangle.svg" alt="" class="icon">
-                        <span class="sub_heading cyan">Design</span>
-                    </summary>
-                    <em>Select all that apply</em>
-                    <p>
-                        <input type="checkbox" id="skill_des1" name="skill_des[]" value="skill_des1">
-                        <label for="skill_des1">Figma (auto layout, components, variants)</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des2" name="skill_des[]" value="skill_des2">
-                        <label for="skill_des2">Adobe Creative Suite (Photoshop, Illustrator)</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des3" name="skill_des[]" value="skill_des3">
-                        <label for="skill_des3">Wireframing & Interactive Prototyping</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des4" name="skill_des[]" value="skill_des4">
-                        <label for="skill_des4">Design Systems, Component Libraries & Style Guides</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des5" name="skill_des[]" value="skill_des5">
-                        <label for="skill_des5">Typography, Color Theory & Layout</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des6" name="skill_des[]" value="skill_des6">
-                        <label for="skill_des6">Accessibility (WCAG) & Inclusive Design</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des7" name="skill_des[]" value="skill_des7">
-                        <label for="skill_des7">Responsive Web Design</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des8" name="skill_des[]" value="skill_des8">
-                        <label for="skill_des8">Brand Identity & Visual Branding</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des9" name="skill_des[]" value="skill_des9">
-                        <label for="skill_des9">Motion Design & Micro-interactions</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des10" name="skill_des[]" value="skill_des10">
-                        <label for="skill_des10">User Research & Usability Testing</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des11" name="skill_des[]" value="skill_des11">
-                        <label for="skill_des11">Design-to-Developer Handoff</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des12" name="skill_des[]" value="skill_des12">
-                        <label for="skill_des12">Presenting Concepts to Clients</label>
-                    </p>
-                </details>
-                <details class="norm_text cyan" id="fed">
-                    <summary>
-                        <img src="Media/Apply/triangle.svg" alt="" class="icon">
-                        <span class="sub_heading cyan">Front-end</span>
-                    </summary>
-                    <em>Select all that apply</em>
-                    <p>
-                        <input type="checkbox" id="skill_fed1" name="skill_fed[]" value="skill_fed1">
-                        <label for="skill_fed1">Semantic HTML5</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed2" name="skill_fed[]" value="skill_fed2">
-                        <label for="skill_fed2">CSS3 & Sass (SCSS)</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed3" name="skill_fed[]" value="skill_fed3">
-                        <label for="skill_fed3">Responsive Web Design</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed4" name="skill_fed[]" value="skill_fed4">
-                        <label for="skill_fed4">Cross-browser Compatibility</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed5" name="skill_fed[]" value="skill_fed5">
-                        <label for="skill_fed5">JavaScript (ES6+) & TypeScript</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed6" name="skill_fed[]" value="skill_fed6">
-                        <label for="skill_fed6">Front-end Frameworks (React, Vue)</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed7" name="skill_fed[]" value="skill_fed7">
-                        <label for="skill_fed7">Accessibility (WCAG) & SEO</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed8" name="skill_fed[]" value="skill_fed8">
-                        <label for="skill_fed8">Web Performance Optimization</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed9" name="skill_fed[]" value="skill_fed9">
-                        <label for="skill_fed9">CMS Platforms (WordPress)</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed10" name="skill_fed[]" value="skill_fed10">
-                        <label for="skill_fed10">Git & GitHub Version Control</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed11" name="skill_fed[]" value="skill_fed11">
-                        <label for="skill_fed11">Testing & Debugging</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed12" name="skill_fed[]" value="skill_fed12">
-                        <label for="skill_fed12">Agile Workflow & Jira</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed13" name="skill_fed[]" value="skill_fed13">
-                        <label for="skill_fed13">Client Communication & Requirements Gathering</label>
-                    </p>
-                </details>
+                <?php if ($db_error === ''): ?>
+                    <?php if ($is_valid_job_ref_num): ?>
+                        <fieldset>
+                            <legend class="sub_heading cyan"><?= neutral_html($job_data[$selected_job]['title']) ?> </legend>
+                            <em class="norm_text yellow">Select all that applied</em>
+                            <?php foreach ($job_data[$selected_job]['skills'] as $skill): ?>
+                                <p class="norm_text cyan">
+                                    <input 
+                                            type="checkbox" 
+                                            id="skill_<?= neutral_html($skill['skill_id'])?>" 
+                                            name="skills[]" 
+                                            value="<?= neutral_html($skill['skill_id'])?>"
+                                            <?= in_array((string)$skill['skill_id'], $valid['skills'] ?? [], true) ? 'checked' : '' ?>>
+                                    <label for="skill_<?= neutral_html($skill['skill_id'])?>">
+                                        <?= neutral_html((string)$skill['skill_name'])?>
+                                    </label>
+                            </p>
+                            <?php endforeach; ?>
+                        </fieldset>
+                    <?php else: ?>
+                        <p class="norm_text cyan">Please enter the job reference number</p>
+                    <?php endif; ?>
+                <?php else: ?>
+                    <p class="norm_text cyan">Meow!<span class="yellow">No database connected.</span>
+                    Our cat chewed through the database cable. Try again later!</p>
+                <?php endif; ?>
             </div>
 
             <div id="other">
