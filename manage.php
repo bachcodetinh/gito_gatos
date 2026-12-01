@@ -6,7 +6,6 @@ $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
 
 if (isset($_POST['del'])) {
     $ref = mysqli_real_escape_string($conn, $_POST['dref']);
-    mysqli_query($conn, "DELETE es FROM eoi_skills es JOIN eoi e ON es.EOInumber=e.EOInumber WHERE e.job_ref='$ref'");
     mysqli_query($conn, "DELETE FROM eoi WHERE job_ref='$ref'");
 }
 if (isset($_POST['upd']) && in_array($_POST['st'], ['New', 'Current', 'Final'])) {
@@ -17,10 +16,11 @@ if (isset($_POST['upd']) && in_array($_POST['st'], ['New', 'Current', 'Final']))
 
 $sort = in_array($_GET['sort'] ?? '', ['EOInumber','job_ref','first_name','last_name','status']) ? $_GET['sort'] : 'EOInumber';
 
-$sql = "SELECT e.*, a.*, GROUP_CONCAT(es.skill) AS skills FROM eoi e 
-        JOIN applicant a ON e.applicant_id=a.applicant_id 
-        LEFT JOIN eoi_skills es ON e.EOInumber=es.EOInumber 
-        GROUP BY e.EOInumber ORDER BY $sort";
+$sql = "SELECT e.*, GROUP_CONCAT(js.skill_name SEPARATOR ', ') AS skills 
+        FROM eoi e 
+        LEFT JOIN eoi_skills es ON e.EOInumber = es.EOInumber 
+        LEFT JOIN job_skills js ON es.skill_id = js.skill_id 
+        GROUP BY e.EOInumber ORDER BY e.$sort";
 $res = mysqli_query($conn, $sql);
 ?>
 
@@ -29,10 +29,15 @@ $res = mysqli_query($conn, $sql);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manage</title>
+    <meta name="author" content="Duong">
+    <meta name="description" content="This page is the management page for checking EOI's and more">
+    <title>Login - Meowdia Agency</title>
+    <link rel="icon" type="image/x-icon" href="Media/Navigation_bar/logo-ngan.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="page_css/About/about.css">
 </head>
 <body>
-    <?php include("header.inc"); ?>
+    <?php include"common_html/nav.inc"; ?>
     <p><a href="logout.php">Logout</a> | <a href="manage.php">All EOIs</a></p>
     <form method="get" novalidate>
         Sort: <select name="sort">
@@ -60,7 +65,7 @@ $res = mysqli_query($conn, $sql);
             <td><?=htmlspecialchars($r['first_name'].' '.$r['last_name'])?></td>
             <td><?=htmlspecialchars($r['email'])?></td>
             <td><?=htmlspecialchars($r['skills']??'')?></td>
-            <td><?=htmlspecialchars($r['other_skills'])?></td>
+            <td><?=htmlspecialchars($r['other_skills']??'')?></td>
             <td>
                 <form method="post" novalidate>
                     <input type="hidden" name="id" value="<?=$r['EOInumber']?>">
@@ -73,6 +78,6 @@ $res = mysqli_query($conn, $sql);
         </tr>
     <?php endwhile; ?>
     </table>
-    <?php include("footer.inc"); ?>
+    <?php include"common_html/footer.inc"; ?>
 </body>
 </html>
