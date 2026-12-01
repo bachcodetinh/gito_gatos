@@ -1,18 +1,53 @@
 <?php
 session_start();
 require_once("settings.php");
-if (isset($_SESSION['user'])) { header("Location: manage.php"); exit(); }
+mysqli_report(MYSQLI_REPORT_OFF);
+
+if (isset($_SESSION['user'])) {
+    header("Location: manage.php");
+    exit();
+}
+
 $err = "";
-if ($_POST) {
-    $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
-    $stmt = $conn->prepare("SELECT password FROM users WHERE username = ?");
-    $stmt->bind_param("s", $_POST['u']);
-    $stmt->execute();
-    if (($row = $stmt->get_result()->fetch_assoc()) && password_verify($_POST['p'], $row['password'])) {
-        $_SESSION['user'] = $_POST['u'];
-        header("Location: manage.php"); exit();
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $username = trim($_POST['u'] ?? '');
+    $password = $_POST['p'] ?? '';
+
+    if ($username === '' || $password === '') {
+        $err = "Please enter both username and password.";
+    } else {
+        $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
+        if (!$conn) {
+            $err = "Database connection failed.";
+        } else {
+            $check = $conn->query("SELECT COUNT(*) AS total FROM user");
+            if ($check && $check->fetch_assoc()['total'] == 0) {
+                $default_user = "gitogatos";
+                $default_hash = password_hash("gitogatos3!team", PASSWORD_DEFAULT);
+                $seed = $conn->prepare("INSERT INTO user (username, password) VALUES (?, ?)");
+                $seed->bind_param("ss", $default_user, $default_hash);
+                $seed->execute();
+                $seed->close();
+            }
+
+            $stmt = $conn->prepare("SELECT password FROM user WHERE username = ?");
+            $stmt->bind_param("s", $username);
+            $stmt->execute();
+            $result = $stmt->get_result();
+
+            if (($row = $result->fetch_assoc()) && password_verify($password, $row['password'])) {
+                session_regenerate_id(true);
+                $_SESSION['user'] = $username;
+                header("Location: manage.php");
+                exit();
+            } else {
+                $err = "Invalid username or password.";
+            }
+            $stmt->close();
+            mysqli_close($conn);
+        }
     }
-    $err = "Invalid login.";
 }
 ?>
 
@@ -21,13 +56,35 @@ if ($_POST) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <meta name="author" content="Duong">
+    <meta name="description" content="This page is the login page for management">
+    <title>Login - Meowdia Agency</title>
+    <link rel="icon" type="image/x-icon" href="Media/Navigation_bar/logo-ngan.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="page_css/About/about.css">
 </head>
 <body>
-    <?php include("header.inc"); if ($err) echo "<p>$err</p>"; ?>
-    <form method="post" novalidate>
-        User: <input name="u"> Pass: <input type="password" name="p"> <button>Login</button>
-    </form>
-    <?php include("footer.inc"); ?>
+    <?php include "common_html/nav.inc"; ?>
+
+    <main>
+        <h1>HR Portal Login</h1>
+        <?php if ($err): ?>
+            <p class="error"><?= htmlspecialchars($err) ?></p>
+        <?php endif; ?>
+
+        <form method="post" action="login.php" novalidate>
+            <p>
+                <label for="u">Username:</label>
+                <input type="text" id="u" name="u" value="<?= htmlspecialchars($_POST['u'] ?? '') ?>" required>
+            </p>
+            <p>
+                <label for="p">Password:</label>
+                <input type="password" id="p" name="p" required>
+            </p>
+            <button type="submit">Login</button>
+        </form>
+    </main>
+
+    <?php include 'common_html/footer.inc' ?>
 </body>
 </html>
