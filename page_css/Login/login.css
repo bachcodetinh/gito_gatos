@@ -1,0 +1,83 @@
+body {
+  margin-top: 0;
+  margin-bottom: 0;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: center;
+  color: var(--main-color);
+  font-family: var(--nokio-font);
+  font-size: var(--body-font-size);
+  letter-spacing: var(--nokio-letter-spacing);
+}
+.cyan {
+  color: var(--main-color);
+}
+
+/* Login box */
+.login-box {
+  width: 30em;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 144px 0;
+  padding: 50px 60px 60px;
+  border: var(--cyan-border);
+  border-radius: var(--default-border-radius);
+  text-align: center;
+}
+
+.login-title {
+  margin: 0 0 50px;
+  font-family: var(--iciel-font);
+  font-weight: normal;
+  font-size: var(--heading-font-size);
+  letter-spacing: var(--iciel-letter-spacing);
+}
+
+.error {
+  margin: 0 0 24px;
+  color: var(--secondary-color);
+}
+
+/*information input box*/
+.info-input {
+  margin: 0 0 30px;
+  text-align: left;
+}
+
+.info-input label {
+  display: block;
+  margin-bottom: 15px;
+}
+
+.info-input input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 20px;
+  border: var(--cyan-border);
+  border-radius: var(--end-button-border-radius);
+  background: transparent;
+  color: var(--main-color);
+  font-family: var(--nokio-font);
+  font-size: var(--body-font-size);
+}
+
+.info-input input:focus {
+  border: var(--yellow-border);
+  outline: none;
+}
+
+.login-button {
+  margin-top: 20px;
+  padding: 10px 50px;
+  border: none;
+  border-radius: 40px;
+  background-color: var(--main-color);
+  color: var(--background-color);
+  font-family: var(--iciel-font);
+  font-size: var(--subheading-font-size);
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background-color: var(--secondary-color);
+}

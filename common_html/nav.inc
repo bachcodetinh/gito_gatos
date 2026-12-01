@@ -16,7 +16,7 @@
             <a href="jobs.php" <?php if ($page == "jobs") echo 'class = "active" aria-current="page"'; else echo 'class="cyan"'; ?>>Jobs</a>
             <a href="apply.php" <?php if ($page == "apply") echo 'class = "active" aria-current="page"'; else echo 'class="cyan"'; ?>>Apply</a>
             <a href="about.php" <?php if ($page == "about") echo 'class="active" aria-current="page"'; else echo 'class="cyan"'; ?>>About</a>
-            <a href="manage.php" <?php if ($page == "manage.php") echo 'class="active" aria-current="page"'; else echo 'class="cyan"'; ?>>Manage</a>
+            <a href="manage.php" <?php if ($page == "manage") echo 'class="active" aria-current="page"'; else echo 'class="cyan"'; ?>>Manage</a>
 
             <?php if ($page == "jobs") {?>
             <!--Search box is only on the jobs page-->

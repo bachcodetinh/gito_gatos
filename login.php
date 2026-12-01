@@ -1,4 +1,4 @@
-<?php
+<?php $page = "manage";
 session_start();
 require_once("settings.php");
 mysqli_report(MYSQLI_REPORT_OFF);
@@ -61,27 +61,36 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <title>Login - Meowdia Agency</title>
     <link rel="icon" type="image/x-icon" href="Media/Navigation_bar/logo-ngan.svg">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="page_css/About/about.css">
+    <link rel="stylesheet" href="page_css/Login/login.css">
+    <style>
+      body {
+        background: repeating-linear-gradient(35deg,
+                #000000, var(--background-color),
+                #000000, var(--background-color),
+                #000000, var(--background-color),
+                #000000);
+      }
+    </style>
 </head>
 <body>
     <?php include "common_html/nav.inc"; ?>
 
-    <main>
-        <h1>HR Portal Login</h1>
+    <main class="login-box">
+        <h1 class="login-title">HR Portal Login</h1>
         <?php if ($err): ?>
             <p class="error"><?= htmlspecialchars($err) ?></p>
         <?php endif; ?>
 
         <form method="post" action="login.php" novalidate>
-            <p>
+            <p class="info-input">
                 <label for="u">Username:</label>
                 <input type="text" id="u" name="u" value="<?= htmlspecialchars($_POST['u'] ?? '') ?>" required>
             </p>
-            <p>
+            <p class="info-input">
                 <label for="p">Password:</label>
                 <input type="password" id="p" name="p" required>
             </p>
-            <button type="submit">Login</button>
+            <button type="submit" class="login-button">Login</button>
         </form>
     </main>
 
