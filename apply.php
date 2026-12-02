@@ -1,6 +1,6 @@
 <?php
-    session_start();
-    /*
+session_start();
+/*
     filename: apply.php
     author: le ba cao minh
 
@@ -15,21 +15,70 @@
                         - technical solution search
                         - syntax and technical explain
     */
-    // page tag
-    $page = "apply";
+// Setting
+require_once "settings.php";
+mysqli_report(MYSQLI_REPORT_OFF);
+$conn = mysqli_connect($host, $user, $pwd, $sql_db);
 
-    // error and valid input handling
-    $error = $_SESSION['flash_error'] ?? [];
-    $valid = $_SESSION['flash_valid'] ?? [];
+// page tag
+$page = "apply";
 
-    // delete old inputs (if there's any) and then INSERT into MySQL
-    unset($_SESSION['flash_error'], $_SESSION['flash_valid']);
+// error and valid input handling
+$error = $_SESSION['flash_error'] ?? [];
+$valid = $_SESSION['flash_valid'] ?? [];
 
-    // helper neutralize html function
-    function neutral_html(string $str): string
-    {
-        return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+// delete old inputs (if there's any) and then INSERT into MySQL
+unset($_SESSION['flash_error'], $_SESSION['flash_valid']);
+
+// helper neutralize html function
+function neutral_html(string $str): string
+{
+    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
+
+// database error
+$db_error = '';
+
+// Skill list array
+$job_data = [];
+
+if (!$conn) {
+    $db_error = "no database connection";
+} else {
+    $sql = "SELECT s.skill_id, s.skill_name, j.job_ref, j.title
+    FROM job_skills s 
+    INNER JOIN jobs j ON s.job_ref = j.job_ref
+    ORDER BY j.job_ref, s.skill_id";
+    $result = mysqli_query($conn, $sql);
+    if (!$result) {
+        $db_error = "query error";
+    } elseif (mysqli_num_rows($result) == 0) {
+        $db_error = "no skill in the list";
+    } else {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $ref = $row['job_ref'];
+            if (!isset($job_data[$ref])) {
+                $job_data[$ref] = [
+                    'title' => $row['title'],
+                    'skills' => [],
+                ];
+            };
+            if ($row['skill_id'] !== null) {
+                $job_data[$ref]['skills'][] = [
+                    'skill_id' => $row['skill_id'],
+                    'skill_name' => $row['skill_name'],
+                ];
+            };
+        }
     }
+    mysqli_close($conn);
+}
+
+// check job ref number
+$selected_job = $valid['ref_num'] ?? $_GET['job_ref'] ?? '';
+$selected_job = trim(strtoupper($selected_job));
+$is_valid_job_ref_num = array_key_exists($selected_job, $job_data);
+
 ?>
 
 <!DOCTYPE html>
@@ -168,15 +217,13 @@
         <div class="yel_bar form"></div>
         <em class="norm_text cyan" style="align-self: flex-start;">Every field is required except for Other Skills</em>
         <form class="form" method="post" action="process_eoi.php" novalidate>
-
-
             <h2 class="sub_heading yellow">Personal Information</h2>
             <div id="per_inf">
                 <div class="field" id="first_name_holder">
                     <label for="F_name" class="norm_text yellow field_label">First name</label>
                     <div>
-                        <input class="norm_text cyan input" type="text" id="F_name" name="F_name" 
-                        value="<?php echo neutral_html($valid['first_name'] ?? '') ?>">
+                        <input class="norm_text cyan input" type="text" id="F_name" name="F_name"
+                            value="<?php echo neutral_html($valid['first_name'] ?? '') ?>">
                         <p class="norm_text cyan">Letters only, up to 20 characters</p>
                     </div>
 
@@ -184,29 +231,29 @@
                 <div class="field" id="last_name_holder">
                     <label for="L_name" class="norm_text yellow field_label">Last name</label>
                     <div>
-                        <input class="norm_text cyan input" type="text" id="L_name" name="L_name" 
-                        value="<?php echo neutral_html($valid['last_name'] ?? '') ?>">
+                        <input class="norm_text cyan input" type="text" id="L_name" name="L_name"
+                            value="<?php echo neutral_html($valid['last_name'] ?? '') ?>">
                         <p class="norm_text cyan">Letters only, up to 20 characters</p>
                     </div>
                 </div>
                 <div class="field" id="dob_holder">
                     <label for="dob" class="norm_text yellow field_label">Date of birth</label>
                     <div>
-                        <input class="norm_text cyan input" type="text" id="dob" name="bdate" 
-                        value="<?php echo neutral_html($valid['dob'] ?? '') ?>" placeholder="dd/mm/yyyy">
+                        <input class="norm_text cyan input" type="text" id="dob" name="bdate"
+                            value="<?php echo neutral_html($valid['dob'] ?? '') ?>" placeholder="dd/mm/yyyy">
                         <p class="norm_text cyan">Used to verify you meet the legal working-age requirement</p>
                     </div>
                 </div>
                 <fieldset class="norm_text cyan input container" id="gender_holder">
                     <legend class="norm_text yellow">Gender</legend>
-                    <input class="checkmark" type="radio" id="Female" name="gender" 
-                    value="Female" <?php echo (($valid['gender'] ?? '') === 'Female') ? 'checked' : '' ?> />
+                    <input class="checkmark" type="radio" id="Female" name="gender"
+                        value="Female" <?php echo (($valid['gender'] ?? '') === 'Female') ? 'checked' : '' ?> />
                     <label for="Female" class="norm_text cyan">Female</label>
-                    <input class="checkmark" type="radio" id="Male" name="gender" 
-                    value="Male" <?php echo (($valid['gender'] ?? '') === 'Male') ? 'checked' : '' ?> />
+                    <input class="checkmark" type="radio" id="Male" name="gender"
+                        value="Male" <?php echo (($valid['gender'] ?? '') === 'Male') ? 'checked' : '' ?> />
                     <label for="Male" class="norm_text cyan">Male</label>
-                    <input class="checkmark" type="radio" id="Others" name="gender" 
-                    value="Others" <?php echo (($valid['gender'] ?? '') === 'Others') ? 'checked' : '' ?> />
+                    <input class="checkmark" type="radio" id="Others" name="gender"
+                        value="Others" <?php echo (($valid['gender'] ?? '') === 'Others') ? 'checked' : '' ?> />
                     <label for="Others" class="norm_text cyan">Others</label>
                 </fieldset>
             </div>
@@ -217,32 +264,32 @@
                 <div class="field" id="email_holder">
                     <label for="email" class="norm_text yellow field_label">Email</label>
                     <div>
-                        <input class="norm_text cyan input" type="text" id="email" name="email" 
-                        value="<?php echo neutral_html($valid['email'] ?? '') ?>">
+                        <input class="norm_text cyan input" type="text" id="email" name="email"
+                            value="<?php echo neutral_html($valid['email'] ?? '') ?>">
                         <p class="norm_text cyan">Where you receive the result</p>
                     </div>
                 </div>
                 <div class="field" id="phone_holder">
                     <label for="phone" class="norm_text yellow field_label">Phone</label>
                     <div>
-                        <input class="norm_text cyan input" type="text" id="phone" name="phone" 
-                        value="<?php echo neutral_html($valid['phone'] ?? '') ?>">
+                        <input class="norm_text cyan input" type="text" id="phone" name="phone"
+                            value="<?php echo neutral_html($valid['phone'] ?? '') ?>">
                         <p class="norm_text cyan">8 to 12 digits, no space</p>
                     </div>
                 </div>
                 <div class="field" id="address_holder">
                     <label for="street" class="norm_text yellow field_label">Street Address</label>
                     <div>
-                        <input class="norm_text cyan input" type="text" id="street" name="street" 
-                        value="<?php echo neutral_html($valid['street'] ?? '') ?>">
+                        <input class="norm_text cyan input" type="text" id="street" name="street"
+                            value="<?php echo neutral_html($valid['street'] ?? '') ?>">
                         <p class="norm_text cyan">Up to 40 characters</p>
                     </div>
                 </div>
                 <div class="field" id="suburb_holder">
                     <label for="suburb" class="norm_text yellow field_label">Suburb/Town</label>
                     <div>
-                        <input class="norm_text cyan input" type="text" id="suburb" name="suburb" 
-                        value="<?php echo neutral_html($valid['suburb'] ?? '') ?>">
+                        <input class="norm_text cyan input" type="text" id="suburb" name="suburb"
+                            value="<?php echo neutral_html($valid['suburb'] ?? '') ?>">
                         <p class="norm_text cyan">Up to 40 characters</p>
                     </div>
                 </div>
@@ -265,8 +312,8 @@
                 <div class="field" id="postcode_holder">
                     <label for="postcode" class="norm_text yellow field_label">Postcode</label>
                     <div>
-                        <input class="norm_text cyan input" type="text" id="postcode" name="postcode" 
-                        value="<?php echo neutral_html($valid['post_code'] ?? '') ?>">
+                        <input class="norm_text cyan input" type="text" id="postcode" name="postcode"
+                            value="<?php echo neutral_html($valid['post_code'] ?? '') ?>">
                         <p class="norm_text cyan">4 digits</p>
                     </div>
                 </div>
@@ -275,138 +322,50 @@
             <h2 class="sub_heading yellow pos_skill">Position & Skills</h2>
             <div id="ref_num_holder">
                 <label class="norm_text yellow" for="ref_num">Job reference number</label>
-                <input class="norm_text cyan input" id="ref_num" type="text" name="ref_num" 
-                value="<?php echo neutral_html($valid['ref_num'] ?? '') ?>">
+                <input class="norm_text cyan input" id="ref_num" type="text" name="ref_num"
+                    value="<?php echo neutral_html($selected_job) ?>">
                 <div>
                     <p class="norm_text cyan">Front-end Developer: FED01</p>
                     <p class="norm_text cyan">UI/UX Designer: UID02</p>
                 </div>
             </div>
             <div id="skill_list">
-                <details class="norm_text cyan" id="des">
-                    <summary>
-                        <img src="Media/Apply/triangle.svg" alt="" class="icon">
-                        <span class="sub_heading cyan">Design</span>
-                    </summary>
-                    <em>Select all that apply</em>
-                    <p>
-                        <input type="checkbox" id="skill_des1" name="skill_des[]" value="skill_des1">
-                        <label for="skill_des1">Figma (auto layout, components, variants)</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des2" name="skill_des[]" value="skill_des2">
-                        <label for="skill_des2">Adobe Creative Suite (Photoshop, Illustrator)</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des3" name="skill_des[]" value="skill_des3">
-                        <label for="skill_des3">Wireframing & Interactive Prototyping</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des4" name="skill_des[]" value="skill_des4">
-                        <label for="skill_des4">Design Systems, Component Libraries & Style Guides</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des5" name="skill_des[]" value="skill_des5">
-                        <label for="skill_des5">Typography, Color Theory & Layout</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des6" name="skill_des[]" value="skill_des6">
-                        <label for="skill_des6">Accessibility (WCAG) & Inclusive Design</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des7" name="skill_des[]" value="skill_des7">
-                        <label for="skill_des7">Responsive Web Design</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des8" name="skill_des[]" value="skill_des8">
-                        <label for="skill_des8">Brand Identity & Visual Branding</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des9" name="skill_des[]" value="skill_des9">
-                        <label for="skill_des9">Motion Design & Micro-interactions</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des10" name="skill_des[]" value="skill_des10">
-                        <label for="skill_des10">User Research & Usability Testing</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des11" name="skill_des[]" value="skill_des11">
-                        <label for="skill_des11">Design-to-Developer Handoff</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_des12" name="skill_des[]" value="skill_des12">
-                        <label for="skill_des12">Presenting Concepts to Clients</label>
-                    </p>
-                </details>
-                <details class="norm_text cyan" id="fed">
-                    <summary>
-                        <img src="Media/Apply/triangle.svg" alt="" class="icon">
-                        <span class="sub_heading cyan">Front-end</span>
-                    </summary>
-                    <em>Select all that apply</em>
-                    <p>
-                        <input type="checkbox" id="skill_fed1" name="skill_fed[]" value="skill_fed1">
-                        <label for="skill_fed1">Semantic HTML5</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed2" name="skill_fed[]" value="skill_fed2">
-                        <label for="skill_fed2">CSS3 & Sass (SCSS)</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed3" name="skill_fed[]" value="skill_fed3">
-                        <label for="skill_fed3">Responsive Web Design</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed4" name="skill_fed[]" value="skill_fed4">
-                        <label for="skill_fed4">Cross-browser Compatibility</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed5" name="skill_fed[]" value="skill_fed5">
-                        <label for="skill_fed5">JavaScript (ES6+) & TypeScript</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed6" name="skill_fed[]" value="skill_fed6">
-                        <label for="skill_fed6">Front-end Frameworks (React, Vue)</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed7" name="skill_fed[]" value="skill_fed7">
-                        <label for="skill_fed7">Accessibility (WCAG) & SEO</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed8" name="skill_fed[]" value="skill_fed8">
-                        <label for="skill_fed8">Web Performance Optimization</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed9" name="skill_fed[]" value="skill_fed9">
-                        <label for="skill_fed9">CMS Platforms (WordPress)</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed10" name="skill_fed[]" value="skill_fed10">
-                        <label for="skill_fed10">Git & GitHub Version Control</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed11" name="skill_fed[]" value="skill_fed11">
-                        <label for="skill_fed11">Testing & Debugging</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed12" name="skill_fed[]" value="skill_fed12">
-                        <label for="skill_fed12">Agile Workflow & Jira</label>
-                    </p>
-                    <p>
-                        <input type="checkbox" id="skill_fed13" name="skill_fed[]" value="skill_fed13">
-                        <label for="skill_fed13">Client Communication & Requirements Gathering</label>
-                    </p>
-                </details>
+                <?php if ($db_error === ''): ?>
+                    <?php if ($is_valid_job_ref_num): ?>
+                        <fieldset>
+                            <legend class="sub_heading cyan"><?= neutral_html($job_data[$selected_job]['title']) ?> </legend>
+                            <em class="norm_text yellow">Select all that applied</em>
+                            <?php foreach ($job_data[$selected_job]['skills'] as $skill): ?>
+                                <p class="norm_text cyan">
+                                    <input
+                                        type="checkbox"
+                                        id="skill_<?= neutral_html($skill['skill_id']) ?>"
+                                        name="skills[]"
+                                        value="<?= neutral_html($skill['skill_id']) ?>"
+                                        <?= in_array((string)$skill['skill_id'], $valid['skills'] ?? [], true) ? 'checked' : '' ?>>
+                                    <label for="skill_<?= neutral_html($skill['skill_id']) ?>">
+                                        <?= neutral_html((string)$skill['skill_name']) ?>
+                                    </label>
+                                </p>
+                            <?php endforeach; ?>
+                        </fieldset>
+                    <?php else: ?>
+                        <p class="norm_text cyan">Please enter the job reference number</p>
+                    <?php endif; ?>
+                <?php else: ?>
+                    <p class="norm_text cyan">Meow!<span class="yellow">No database connected.</span>
+                        Our cat chewed through the database cable. Try again later!</p>
+                <?php endif; ?>
             </div>
 
             <div id="other">
                 <label class="norm_text yellow" for="other_skill">Other Skills Optional</label>
                 <textarea class="norm_text cyan input" id="other_skill" name="other_skill" rows="4" cols="40"
-                    placeholder="Type anything that you think is valuable for this position..." ><?php echo neutral_html($valid['other_skill'] ?? '') ?>
+                    placeholder="Type anything that you think is valuable for this position..."><?php echo neutral_html($valid['other_skill'] ?? '') ?>
                 </textarea>
                 <div id="consent_holder">
-                    <input type="checkbox" id="consent" name="consent" 
-                    value="consent" <?php echo (neutral_html($valid['consent'] ?? '') === 'consent') ? 'checked' : '' ?>>
+                    <input type="checkbox" id="consent" name="consent"
+                        value="consent" <?php echo (neutral_html($valid['consent'] ?? '') === 'consent') ? 'checked' : '' ?>>
                     <label class="norm_text cyan" for="consent">I have read the Collection Notice above and consent to
                         Meowdia using the information I provide in this form to assess my application.</label>
                 </div>
@@ -416,9 +375,9 @@
             <?php if (!empty($error)): ?>
                 <div class='norm_text yellow' id='error_messages'>
                     <ul>
-                    <?php foreach ($error as $err): ?>
-                        <li><?php echo neutral_html($err) ?></li>
-                    <?php endforeach ?>
+                        <?php foreach ($error as $err): ?>
+                            <li><?php echo neutral_html($err) ?></li>
+                        <?php endforeach ?>
                     </ul>
                 </div>
             <?php endif ?>
