@@ -2,6 +2,11 @@
   require_once "settings.php";
   mysqli_report(MYSQLI_REPORT_OFF);
   $conn = mysqli_connect($host, $user, $pwd, $sql_db);
+  // Which job tab to open (search.php "View details" sends jobs.php?job=UID02)
+  $open_job = "FED01";//default: Front-End Developer
+  if (isset($_GET["job"]) && $_GET["job"] == "UID02") {
+    $open_job = "UID02";
+  }
 ?>
 <!--
 Filename: jobs.html
@@ -87,8 +92,8 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
       $uid = mysqli_fetch_assoc($result);
 ?>
       <!-- Hidden radio buttons -->
-      <input type="radio" name="job" id="tab-fed" class="tab-radio" checked>
-      <input type="radio" name="job" id="tab-uid" class="tab-radio">
+      <input type="radio" name="job" id="tab-fed" class="tab-radio" <?php if ($open_job == "FED01") echo "checked"; ?>>
+      <input type="radio" name="job" id="tab-uid" class="tab-radio" <?php if ($open_job == "UID02") echo "checked"; ?>>
 
       <!-- Switch bar: clicking a label checks its radio button -->
       <div class="switch-bar">
@@ -104,7 +109,7 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
 
         <ul class="job-tags">
           <li>Ref code: <?php echo htmlspecialchars($fed["job_ref"]);?></li>
-          <li><?php echo $fed["salary"];?> AUD/month</li>
+          <li><?php echo htmlspecialchars($fed["salary"]);?> AUD/month</li>
           <li>Reports to: <?php echo htmlspecialchars($fed["reporting_to"]);?></li>
           <li><?php echo htmlspecialchars($fed["job_level"]);?></li>
         </ul>
@@ -167,7 +172,7 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
 
         <ul class="job-tags">
           <li>Ref code: <?php echo htmlspecialchars($uid["job_ref"]);?></li>
-          <li><?php echo $uid["salary"];?> AUD/month</li>
+          <li><?php echo htmlspecialchars($uid["salary"]);?> AUD/month</li>
           <li>Reports to: <?php echo htmlspecialchars($uid["reporting_to"]);?></li>
           <li><?php echo htmlspecialchars($uid["job_level"]);?></li>
         </ul>
