@@ -238,8 +238,19 @@ aside.benefits input.benefits-check {
 
 /* Job card */
 .job-message {
+  max-width: 40em;
   margin: 2em auto;
+  padding: 1em 2em;
+  border: var(--yellow-border);
+  border-radius: var(--default-border-radius);
+  color: var(--secondary-color);
   text-align: center;
+}
+
+.job-message span {
+  color: var(--main-color);
+    font-style: italic;
+    font-size: 0.8em;
 }
 
 .job-title {
