@@ -89,7 +89,7 @@ Description: shows the jobs that match the keyword typed in the nav search box (
               <li><?php echo htmlspecialchars($row["salary"]); ?> AUD/month</li>
               <li><?php echo htmlspecialchars($row["job_level"]);?></li>
             </ul>
-            <a href='jobs.php' class='apply-button'>View details</a>
+            <a href="jobs.php?job=<?php echo htmlspecialchars($row["job_ref"]); ?>#positions-heading" class="apply-button">View details</a>
           </li>
         <?php } ?>
         
