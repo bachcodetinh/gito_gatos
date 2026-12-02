@@ -21,7 +21,8 @@
             <?php if ($page == "jobs") {?>
             <!--Search box is only on the jobs page-->
             <form class="nav-search" action="search.php" method="get" role="search">
-                <input type="search" class="norm-text cyan" id="search-box" name="search" placeholder="Search">
+                <input type="search" class="norm-text cyan" id="search-box" name="search" placeholder="Search"
+                value="<?php if (isset($_GET['search'])) echo htmlspecialchars($_GET['search']); ?>">
                 <button type="submit">
                     <img src="Media/Navigation_bar/maginifying-glass-navbar.svg" alt="Search button">
                 </button>
