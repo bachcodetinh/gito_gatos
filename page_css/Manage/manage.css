@@ -182,6 +182,27 @@ details[open] .skill-select-bar span::after {
     display: inline;
 }
 
+.results-box {
+    max-height: 600px;
+    overflow-y: auto;
+    padding-right: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--secondary-color) var(--background-color);
+}
+
+.results-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.results-box::-webkit-scrollbar-track {
+    background: var(--background-color);
+    border-radius: 10px;
+}
+
+.results-box::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+    border-radius: 10px;
+}
 /* Styles for the "Edit Job Details" section*/
 .edit-job-section {
   width: 900px;
