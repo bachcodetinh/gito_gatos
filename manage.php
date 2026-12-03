@@ -161,12 +161,13 @@ $res = mysqli_query($conn, $sql);
                         <div class="field-label">Other Skills</div><div class="field-val"><?=htmlspecialchars($r['other_skills']??'')?></div>
                         <div class="field-label">Status</div>
                         <div class="field-val">
-                            <form method="post" novalidate>
+                            <form class="status-form" method="post" novalidate>
                                 <input type="hidden" name="id" value="<?=$r['EOInumber']?>">
                                 <select name="st">
                                     <?php foreach (['New','Current','Final'] as $st) echo "<option ".($r['status']==$st?'selected':'').">$st</option>"; ?>
                                 </select>
                                 <button name="upd">Save</button>
+                                <span class="unsaved-msg">Changes have not been saved</span>
                             </form>
                         </div>
                     </div>
