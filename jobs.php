@@ -1,7 +1,7 @@
 <?php $page = "jobs"; 
   require_once "settings.php";
   mysqli_report(MYSQLI_REPORT_OFF);
-  $conn = mysqli_connect($host, $user, $pwd, $sql_db);
+  $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
   // Which job tab to open (search.php "View details" sends jobs.php?job=UID02)
   $open_job = "FED01";//default: Front-End Developer
   if (isset($_GET["job"]) && $_GET["job"] == "UID02") {

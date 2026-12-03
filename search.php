@@ -14,7 +14,7 @@ Description: shows the jobs that match the keyword typed in the nav search box (
 
   require_once "settings.php";
   mysqli_report(MYSQLI_REPORT_OFF);
-  $conn = mysqli_connect($host, $user, $pwd, $sql_db);
+  $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
 ?>
 
 <!DOCTYPE html>

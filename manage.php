@@ -117,6 +117,11 @@ $res = $stmt->get_result();
             margin: 0;
             margin-top: var(--margin-outer);
         }
+
+        .yel_bar_section {
+            margin-left: auto;
+            margin-right: auto;
+        }
   </style>
 </head>
 <body>
@@ -243,6 +248,7 @@ $res = $stmt->get_result();
         </section>
     </div>
 
+<div class="yel_bar_section"></div>
 <!--EDIT JOB DETAILS (Yen Ngan Bui)
          Separate section: it only uses the jobs table and its own form,
          so it does not change the EOI management part above -->
@@ -252,8 +258,8 @@ $res = $stmt->get_result();
 
       <!-- Choose which job to edit -->
       <p class="edit-choose">
-        <a href="manage.php?job=FED01#edit-job" class="button">FED01</a>
-        <a href="manage.php?job=UID02#edit-job" class="button">UID02</a>
+        <a href="manage.php?job=FED01" class="button">FED01</a>
+        <a href="manage.php?job=UID02" class="button">UID02</a>
       </p>
 
 <?php
@@ -289,19 +295,19 @@ $res = $stmt->get_result();
     //validation
     $job_errors = "";
     if ($new_title == "" or strlen($new_title) > 50) {
-      $job_errors .= "Job title is required (50 characters or fewer). <br>";
+      $job_errors .= "Invalid title. Title must be 1 to 50 characters.<br>";
     }
     if (!is_numeric($new_salary) or $new_salary <= 0 or $new_salary > 999999) {
       $job_errors .= "Salary must be a number between 1 and 999999.<br>";
     }
     if ($new_report == "" or strlen($new_report) > 100) {
-      $job_errors .= "Please enter a valid value (1–100 characters).<br>";
+      $job_errors .= "Invalid report. Report must be 1 to 100 characters.<br>";
     }
     if ($new_level == "" or strlen($new_level) > 30) {
-      $job_errors .= "Level is required (30 characters or fewer).<br>";
+      $job_errors .= "Invalid level. Level must be 1 to 30 characters.<br>";
     }
     if ($new_desc == "" or strlen($new_desc) > 500) {
-      $job_errors .= "Description is required (500 characters or fewer.<br>";
+      $job_errors .= "Invalid description.  Description must be 1 to 500 characters.<br>";
     }
 
     if ($job_errors != "") {
@@ -334,10 +340,10 @@ $res = $stmt->get_result();
     echo "<p class='edit-error'>Sorry, this job could not be found.</p>";
   } else {
 ?>
-      <form method="post" action="manage.php?job=<?php echo htmlspecialchars($edit_ref); ?>#edit-job" class="editj-job-form">
+      <form method="post" action="manage.php?job=<?php echo htmlspecialchars($edit_ref);?>" class="editj-job-form">
         <p class="job-info-input">
           <label>Ref code</label>
-          <strong><?php echo htmlspecialchars($edit_ref); ?></strong>
+          <strong><em><?php echo htmlspecialchars($edit_ref); ?></em></strong>
         </p>
         <p class="job-info-input">
           <label for="title">Job title</label>
@@ -370,6 +376,7 @@ $res = $stmt->get_result();
 ?>
 </section>
 <!--END EDIT JOB DETAILS-->
+<div class="yel_bar_section"></div>
     
     <?php include"common_html/footer.inc"; ?>
 </body>

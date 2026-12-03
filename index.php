@@ -176,7 +176,7 @@ AI acknowledgement: Dang Duong use Gemini (Google, October 2026) for brain storm
                     </div>
                 </div>
                 <div class="work">
-                    <video src="Media/Index/Pepsi-motion-concept.mp4" autoplay loop muted></video>
+                    <video src="Media/Index/Pepsi-motion-concept.mp4" loop muted controls></video>
                     <div class="layer">
                         <h3>Pepsi: Motion concept</h3>
                         <p><strong>3D product animation</strong> with<br>realistic condensation and cinematic lighting, made for digital ads.</p>
