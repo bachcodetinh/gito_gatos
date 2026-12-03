@@ -333,24 +333,42 @@ $is_valid_job_ref_num = array_key_exists($selected_job, $job_data);
                 <?php if ($db_error === ''): ?>
                     <?php if ($is_valid_job_ref_num): ?>
                         <fieldset>
-                            <legend class="sub_heading cyan"><?= neutral_html($job_data[$selected_job]['title']) ?> </legend>
+                            <legend class="sub_heading cyan"><?= neutral_html($job_data[$selected_job]['title']) ?> (<?= neutral_html($is_valid_job_ref_num) ?>)</legend>
                             <em class="norm_text yellow">Select all that applied</em>
                             <?php foreach ($job_data[$selected_job]['skills'] as $skill): ?>
                                 <p class="norm_text cyan">
                                     <input
                                         type="checkbox"
-                                        id="skill_<?= neutral_html($skill['skill_id']) ?>"
+                                        id="skill_<?= neutral_html((string)$skill['skill_id']) ?>"
                                         name="skills[]"
-                                        value="<?= neutral_html($skill['skill_id']) ?>"
+                                        value="<?= neutral_html((string)$skill['skill_id']) ?>"
                                         <?= in_array((string)$skill['skill_id'], $valid['skills'] ?? [], true) ? 'checked' : '' ?>>
-                                    <label for="skill_<?= neutral_html($skill['skill_id']) ?>">
+                                    <label for="skill_<?= neutral_html((string)$skill['skill_id']) ?>">
                                         <?= neutral_html((string)$skill['skill_name']) ?>
                                     </label>
                                 </p>
                             <?php endforeach; ?>
                         </fieldset>
                     <?php else: ?>
-                        <p class="norm_text cyan">Please enter the job reference number</p>
+                        <?php foreach($job_data as $job_ref => $job_skill): ?>
+                            <fieldset>
+                                <legend class="sub_heading cyan"><?= neutral_html($job_skill['title'])?>(<?= neutral_html($job_ref) ?>)</legend>
+                                <em class="norm_text yellow">Select all that applied</em>
+                                <?php foreach ($job_skill['skills'] as $skill): ?>
+                                    <p class="norm_text cyan">
+                                        <input
+                                            type="checkbox"
+                                            id="skill_<?= neutral_html($skill['skill_id']) ?>"
+                                            name="skills[]"
+                                            value="<?= neutral_html($skill['skill_id']) ?>"
+                                            <?= in_array((string)$skill['skill_id'], $valid['skills'] ?? [], true) ? 'checked' : '' ?>>
+                                        <label for="skill_<?= neutral_html($skill['skill_id']) ?>">
+                                            <?= neutral_html((string)$skill['skill_name']) ?>
+                                        </label>
+                                    </p>
+                                <?php endforeach; ?>
+                            </fieldset>
+                        <?php endforeach; ?>
                     <?php endif; ?>
                 <?php else: ?>
                     <p class="norm_text cyan">Meow!<span class="yellow">No database connected.</span>
