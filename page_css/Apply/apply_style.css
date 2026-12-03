@@ -13,6 +13,20 @@
 }
 
 /* Layout for Application form and its elements */
+#error_messages {
+    display: flex;
+    gap: 0.5em;
+    margin-left: 2.5em;
+    margin-top: 2.5em;
+    margin-bottom: 2.5em;
+}
+
+.skill_list {
+    border: 0 none;
+    margin-top: 1.5em;
+    margin-bottom: 1.5em;
+}
+
 .field {
     display: flex;
     flex-flow: row nowrap;
