@@ -1,0 +1,86 @@
+.manage-wrap {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 16px;
+    color: #ffffff;
+}
+
+.manage-wrap a {
+    color: #ffd43b;
+}
+
+.manage-wrap input,
+.manage-wrap select,
+.manage-wrap button {
+    background-color: #1c1c1c;
+    color: #ffffff;
+    border: 1px solid #ffd43b;
+    padding: 6px 8px;
+}
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border: 1px solid #ffd43b;
+    padding: 16px;
+}
+
+.side-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.side-title {
+    color: #74c0fc;
+    font-weight: bold;
+}
+
+.main-panel {
+    flex: 1;
+}
+
+.sort-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    align-items: center;
+}
+
+.sort-pill.active {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.results-box {
+    border: 1px solid #ffd43b;
+}
+
+.eoi-card {
+    display: grid;
+    grid-template-columns: 130px 1fr 130px 1fr;
+    gap: 8px 16px;
+    padding: 16px;
+    border-bottom: 1px solid #ffd43b;
+    align-items: center;
+}
+
+.eoi-card:last-child {
+    border-bottom: none;
+}
+
+.field-label {
+    color: #74c0fc;
+    font-weight: bold;
+}
+
+.no-results {
+    padding: 16px;
+}
