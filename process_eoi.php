@@ -192,27 +192,24 @@ if ($post_code_valid && $state_valid) {
         $error[] = 'Your post code does not match your state.';
     }
 };
-// reference number
-$allowed_ref_num = ['FED01', 'UID02'];
+// empty reference number
 if ($filled['ref_num'] === '') {
     $error[] = 'You need to choose your job reference number.';
-} elseif (!in_array($filled['ref_num'], $allowed_ref_num, TRUE)) {
-    $error[] = 'Your job reference number is not valid.';
+};
+
+// empty other skills
+if ($filled['other_skill'] === ''){
+    $other_skills = null;
+} else {
+    $other_skills = $filled['other_skill'];
 }
-// reference number
+
+// consent check
 if ($filled['consent'] === '') {
     $error[] = 'You need tick to agree to consent terms.';
 } elseif ($filled['consent'] !== 'consent') {
     $error[] = 'Your consent input is not valid.';
 };
-
-// send error and valid inputs back to apply
-if (!empty($error)) {
-    $_SESSION['flash_error'] = $error;
-    $_SESSION['flash_valid'] = $filled;
-    header("Location: apply.php#form_sec");
-    exit;
-}
 
 // delete old inputs (if there's any) and then INSERT into MySQL
 unset($_SESSION['flash_error'], $_SESSION['flash_valid']);
@@ -228,7 +225,6 @@ if (!$conn) {
     header('Location: apply.php');
     exit;
 } else {
-    
     // creating tables if they're not existed
     $sql_jobs = "CREATE TABLE IF NOT EXISTS `jobs`(
     `job_ref` char(5) NOT NULL PRIMARY KEY,
@@ -280,8 +276,97 @@ if (!$conn) {
         $db_error[] = 'System eror: cannot create database tables';
     };
 }
-mysqli_close($conn);
 
+// Skill list validation
+if (!empty($db_error)) {
+    foreach($db_error as $err) {
+        echo "<p>{$err}</p>";
+    }
+    mysqli_close($conn);
+    exit;
+} else {
+    $stmt = $conn->prepare("
+        SELECT j.job_ref, js.skill_id 
+        FROM jobs j 
+        LEFT JOIN job_skills js ON j.job_ref = js.job_ref 
+        WHERE j.job_ref = ?
+    ");
+    $stmt->bind_param("s",$filled['ref_num']);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    if (mysqli_num_rows($result) === 0){
+        $error[] = 'Your reference number does not exist.';
+    } else {
+        $valid_skill_ids = [];
+        while ($row = mysqli_fetch_assoc($result)){
+            if ($row['skill_id'] !== null) {
+                $valid_skill_ids[] = (string)$row['skill_id'];
+            }
+        }
+        $stmt -> close();
+        if (empty($filled['skills'])){
+        $error[] = 'You need to tick at least one skill.';
+        } else {
+            foreach ($filled['skills'] as $skill_id){
+                if (!in_array($skill_id, $valid_skill_ids, true)){
+                    $error[] = 'Your skill does not exist in our skill list.';
+                    break;
+                }
+            }
+        }
+    }
+}
+
+// send error and valid inputs back to apply
+if (!empty($error)) {
+    mysqli_close($conn);
+    $_SESSION['flash_error'] = $error;
+    $_SESSION['flash_valid'] = $filled;
+    header("Location: apply.php#form_sec");
+    exit;
+}
+
+// save validated data to the database
+$mysql_dob = $dob -> format('Y-m-d');
+$sql_insert = "
+        INSERT INTO eoi 
+        (job_ref, first_name, last_name, dob, 
+        gender, street_address, suburb, state, 
+        postcode, email, phone, other_skills)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+";
+$stmt_eoi = $conn -> prepare($sql_insert);
+$stmt_eoi -> bind_param("ssssssssssss", 
+    $filled['ref_num'],
+    $filled['first_name'],
+    $filled['last_name'],
+    $mysql_dob,
+    $filled['gender'],
+    $filled['street'],
+    $filled['suburb'],
+    $filled['state'],
+    $filled['post_code'],
+    $filled['email'],
+    $filled['phone'],
+    $other_skills);
+$stmt_eoi -> execute();
+
+// get eoi number
+$eoi_number = $conn -> insert_id;
+$stmt_eoi -> close();
+
+// insert EOI number to eoi_skill table
+$sql_eoi_skill_insert = "
+        INSERT INTO eoi_skills (EOInumber, skill_id) VALUES (?,?)
+";
+$stmt_skill = $conn -> prepare($sql_eoi_skill_insert);
+foreach ($filled['skills'] as $sid){
+    $skill_id_int = (int)$sid;
+    $stmt_skill -> bind_param("ii", $eoi_number, $skill_id_int);
+    $stmt_skill -> execute();
+}
+$stmt_skill -> close();
+$conn -> close();
 ?>
 
 <!DOCTYPE html>
@@ -297,7 +382,7 @@ mysqli_close($conn);
 </head>
 
 <body>
-
+<?php echo htmlspecialchars((string)$eoi_number); ?>
 </body>
 
 </html>
