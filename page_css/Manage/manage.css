@@ -103,6 +103,24 @@
     padding: 16px;
 }
 
+.status-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.unsaved-msg {
+    display: none;
+    color: #ff6b6b;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.status-form:has(option:not([selected]):checked) .unsaved-msg {
+    display: inline;
+}
+
 /* Styles for the "Edit Job Details" section*/
 .edit-job-section {
   width: 900px;
