@@ -223,9 +223,6 @@ $conn = mysqli_connect($host, $user, $pwd, $sql_db);
 // database error
 $db_error = [];
 
-// Skill list array
-$job_data = [];
-
 if (!$conn) {
     $db_error[] = "no database connection";
     header('Location: apply.php');
@@ -240,16 +237,17 @@ if (!$conn) {
     `reporting_to` varchar(100) NOT NULL,
     `job_level` varchar(30) NOT NULL,
     `description` text NOT NULL
-    )";
+    )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;";
 
     $sql_job_skills = "CREATE TABLE IF NOT EXISTS `job_skills` (
-    `skill_id` int(11) NOT NULL,
+    `skill_id` int(11) NOT NULL PRIMARY KEY AUTO_INCREMENT,
     `job_ref` char(5) NOT NULL,
-    `skill_name` varchar(100) NOT NULL
-    )";
+    `skill_name` varchar(100) NOT NULL,
+    FOREIGN KEY (`job_ref`) REFERENCES `jobs` (`job_ref`) ON DELETE CASCADE ON UPDATE CASCADE
+    )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;";
 
     $sql_eoi = "CREATE TABLE IF NOT EXISTS `eoi`(
-    `EOInumber` int(11) NOT NULL PRIMARY KEY AUTO_INCREMENT ON DELETE CASCADE,
+    `EOInumber` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
     `job_ref` char(5) NOT NULL,
     `first_name` varchar(20) NOT NULL,
     `last_name` varchar(20) NOT NULL,
@@ -262,14 +260,18 @@ if (!$conn) {
     `email` varchar(254) NOT NULL,
     `phone` varchar(12) NOT NULL,
     `other_skills` text DEFAULT NULL,
-    `status` enum('New','Current','Final') NOT NULL DEFAULT 'New'
-
-    )";
+    `status` enum('New','Current','Final') NOT NULL DEFAULT 'New',
+    
+    FOREIGN KEY (`job_ref`) REFERENCES `jobs` (`job_ref`) ON UPDATE CASCADE ON DELETE RESTRICT
+    )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;";
 
     $sql_eoi_skills = "CREATE TABLE IF NOT EXISTS `eoi_skills` (
-    `EOInumber` int(11) NOT NULL PRIMARY KEY,
-    `skill_id` int(11) NOT NULL PRIMARY KEY,
-    )";
+    `EOInumber` int(11) NOT NULL,
+    `skill_id` int(11) NOT NULL,
+    PRIMARY KEY (`EOInumber`,`skill_id`),
+    FOREIGN KEY (`skill_id`) REFERENCES `job_skills`(`skill_id`),
+    FOREIGN KEY (`EOInumber`) REFERENCES `eoi`(`EOInumber`) ON DELETE CASCADE
+    )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;";
     
     if (!mysqli_query($conn, $sql_jobs) || 
         !mysqli_query($conn, $sql_job_skills) ||
@@ -277,28 +279,6 @@ if (!$conn) {
         !mysqli_query($conn, $sql_eoi_skills)){
         $db_error[] = 'System eror: cannot create database tables';
     };
-
-    if (!$result) {
-        $db_error[] = "query error";
-    } elseif (mysqli_num_rows($result) == 0) {
-        $db_error[] = "no skill in the list";
-    } else {
-        while ($row = mysqli_fetch_assoc($result)) {
-            $ref = $row['job_ref'];
-            if (!isset($job_data[$ref])) {
-                $job_data[$ref] = [
-                    'title' => $row['title'],
-                    'skills' => [],
-                ];
-            };
-            if ($row['skill_id'] !== null) {
-                $job_data[$ref]['skills'][] = [
-                    'skill_id' => $row['skill_id'],
-                    'skill_name' => $row['skill_name'],
-                ];
-            };
-        }
-    }
 }
 mysqli_close($conn);
 
