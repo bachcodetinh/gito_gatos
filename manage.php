@@ -5,13 +5,18 @@ require_once("settings.php");
 $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
 
 if (isset($_POST['del']) && !empty($_POST['dref'])) {
-    $ref = mysqli_real_escape_string($conn, $_POST['dref']);
-    mysqli_query($conn, "DELETE FROM eoi WHERE job_ref='$ref'");
+    $stmt = $conn->prepare("DELETE FROM eoi WHERE job_ref = ?");
+    $stmt->bind_param("s", $_POST['dref']);
+    $stmt->execute();
+    $stmt->close();
 }
 if (isset($_POST['upd']) && in_array($_POST['st'] ?? '', ['New', 'Current', 'Final'])) {
     $id = (int)$_POST['id'];
     $st = $_POST['st'];
-    mysqli_query($conn, "UPDATE eoi SET status='$st' WHERE EOInumber=$id");
+    $stmt = $conn->prepare("UPDATE eoi SET status = ? WHERE EOInumber = ?");
+    $stmt->bind_param("si", $st, $id);
+    $stmt->execute();
+    $stmt->close();
 }
 
 $jobs = mysqli_query($conn, "SELECT job_ref, title FROM jobs ORDER BY job_ref");
@@ -25,11 +30,28 @@ $sort   = in_array($_GET['sort'] ?? '', ['EOInumber', 'job_ref', 'first_name', '
 $dir    = ($_GET['dir'] ?? '') === 'DESC' ? 'DESC' : 'ASC';
 
 $w = [];
-if ($ref !== '') $w[] = "e.job_ref='" . mysqli_real_escape_string($conn, $ref) . "'";
-if ($fn !== '')  $w[] = "e.first_name LIKE '%" . mysqli_real_escape_string($conn, $fn) . "%'";
-if ($ln !== '')  $w[] = "e.last_name LIKE '%" . mysqli_real_escape_string($conn, $ln) . "%'";
+$params = [];
+$types = "";
+
+if ($ref !== '') {
+    $w[] = "e.job_ref = ?";
+    $params[] = $ref;
+    $types .= "s";
+}
+if ($fn !== '') {
+    $w[] = "e.first_name LIKE ?";
+    $params[] = "%" . addcslashes($fn, "%_\\") . "%";
+    $types .= "s";
+}
+if ($ln !== '') {
+    $w[] = "e.last_name LIKE ?";
+    $params[] = "%" . addcslashes($ln, "%_\\") . "%";
+    $types .= "s";
+}
 foreach ($sel_sk as $sid) {
-    $w[] = "EXISTS (SELECT 1 FROM eoi_skills es2 WHERE es2.EOInumber = e.EOInumber AND es2.skill_id = $sid)";
+    $w[] = "EXISTS (SELECT 1 FROM eoi_skills es2 WHERE es2.EOInumber = e.EOInumber AND es2.skill_id = ?)";
+    $params[] = $sid;
+    $types .= "i";
 }
 $where = $w ? "WHERE " . implode(" AND ", $w) : "";
 
@@ -40,7 +62,13 @@ $sql = "SELECT e.*, GROUP_CONCAT(js.skill_name SEPARATOR ', ') AS skills
         LEFT JOIN eoi_skills es ON e.EOInumber = es.EOInumber
         LEFT JOIN job_skills js ON es.skill_id = js.skill_id
         $where GROUP BY e.EOInumber ORDER BY $order_by";
-$res = mysqli_query($conn, $sql);
+
+$stmt = $conn->prepare($sql);
+if ($params) {
+    $stmt->bind_param($types, ...$params);
+}
+$stmt->execute();
+$res = $stmt->get_result();
 ?>
 
 <!DOCTYPE html>
