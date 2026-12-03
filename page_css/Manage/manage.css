@@ -84,3 +84,102 @@
 .no-results {
     padding: 16px;
 }
+
+/* Styles for the "Edit Job Details" section*/
+.edit-job-section {
+  width: 900px;
+  max-width: 100%;
+  margin: 80px auto;
+  padding: 0 20px;
+  color: var(--main-color);
+  font-family: var(--nokio-font);
+  font-size: var(--body-font-size);
+  text-align: center;
+}
+
+.edit-job-section h2 {
+  margin: 0 0 30px;
+  font-family: var(--iciel-font);
+  font-weight: normal;
+  font-size: var(--heading-font-size);
+  letter-spacing: var(--iciel-letter-spacing);
+}
+
+.edit-job-section .button:hover {
+  color: var(--background-color);
+}
+
+.edit-job-section a {
+  color: var(--main-color);
+}
+
+.edit-job-section a:hover {
+  color: var(--secondary-color);
+}
+
+/*FED01, UID02 buttons */
+.edit-job-section .edit-choose {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin: 0 0 20px;
+}
+
+
+/*Messages*/
+.edit-job-section .edit-saved,
+.edit-job-section .edit-error {
+  margin: 0 0 24px;
+  color: var(--secondary-color);
+}
+
+/*label on top, box under it*/
+.edit-job-section .job-info-input {
+  margin: 0 0 30px;
+  text-align: left;
+}
+
+.edit-job-section .job-info-input label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.edit-job-section .job-info-input input,
+.edit-job-section .job-info-input textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 20px;
+  border: var(--cyan-border);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--main-color);
+  font-family: var(--nokio-font);
+  font-size: var(--body-font-size);
+}
+
+.edit-job-section .job-info-input textarea {
+  resize: vertical;
+}
+
+/*Yellow border when typing*/
+.edit-job-section .job-info-input input:focus,
+.edit-job-section .job-info-input textarea:focus {
+  border: var(--yellow-border);
+  outline: none;
+}
+
+.edit-job-section .save-button {
+  margin-top: 16px;
+  padding: 10px 64px;
+  border: none;
+  border-radius: 40px;
+  background-color: var(--main-color);
+  color: var(--background-color);
+  font-family: var(--iciel-font);
+  font-size: var(--subheading-font-size);
+  cursor: pointer;
+}
+
+.edit-job-section .save-button:hover {
+  background-color: var(--secondary-color);
+}
