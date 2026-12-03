@@ -338,7 +338,7 @@ $res = $stmt->get_result();
       <form method="post" action="manage.php?job=<?php echo htmlspecialchars($edit_ref); ?>#edit-job" class="editj-job-form">
         <p class="job-info-input">
           <label>Ref code</label>
-          <strong><?php echo htmlspecialchars($edit_ref); ?></strong>
+          <strong><em><?php echo htmlspecialchars($edit_ref); ?></em></strong>
         </p>
         <p class="job-info-input">
           <label for="title">Job title</label>
