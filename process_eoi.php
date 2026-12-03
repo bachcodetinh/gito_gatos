@@ -221,17 +221,86 @@ require_once "settings.php";
 mysqli_report(MYSQLI_REPORT_OFF);
 $conn = mysqli_connect($host, $user, $pwd, $sql_db);
 // database error
-$db_error = '';
+$db_error = [];
 
 // Skill list array
 $job_data = [];
 
 if (!$conn) {
-    $db_error = "no database connection";
+    $db_error[] = "no database connection";
     header('Location: apply.php');
     exit;
-} 
-    mysqli_close($conn);
+} else {
+    
+    // creating tables if they're not existed
+    $sql_jobs = "CREATE TABLE IF NOT EXISTS `jobs`(
+    `job_ref` char(5) NOT NULL PRIMARY KEY,
+    `title` varchar(50) NOT NULL,
+    `salary` decimal(8,2) NOT NULL,
+    `reporting_to` varchar(100) NOT NULL,
+    `job_level` varchar(30) NOT NULL,
+    `description` text NOT NULL
+    )";
+
+    $sql_job_skills = "CREATE TABLE IF NOT EXISTS `job_skills` (
+    `skill_id` int(11) NOT NULL,
+    `job_ref` char(5) NOT NULL,
+    `skill_name` varchar(100) NOT NULL
+    )";
+
+    $sql_eoi = "CREATE TABLE IF NOT EXISTS `eoi`(
+    `EOInumber` int(11) NOT NULL PRIMARY KEY AUTO_INCREMENT ON DELETE CASCADE,
+    `job_ref` char(5) NOT NULL,
+    `first_name` varchar(20) NOT NULL,
+    `last_name` varchar(20) NOT NULL,
+    `dob` date NOT NULL,
+    `gender` varchar(15) NOT NULL,
+    `street_address` varchar(40) NOT NULL,
+    `suburb` varchar(40) NOT NULL,
+    `state` enum('VIC','NSW','QLD','NT','WA','SA','TAS','ACT') NOT NULL,
+    `postcode` char(4) NOT NULL,
+    `email` varchar(254) NOT NULL,
+    `phone` varchar(12) NOT NULL,
+    `other_skills` text DEFAULT NULL,
+    `status` enum('New','Current','Final') NOT NULL DEFAULT 'New'
+
+    )";
+
+    $sql_eoi_skills = "CREATE TABLE IF NOT EXISTS `eoi_skills` (
+    `EOInumber` int(11) NOT NULL PRIMARY KEY,
+    `skill_id` int(11) NOT NULL PRIMARY KEY,
+    )";
+    
+    if (!mysqli_query($conn, $sql_jobs) || 
+        !mysqli_query($conn, $sql_job_skills) ||
+        !mysqli_query($conn, $sql_eoi) ||
+        !mysqli_query($conn, $sql_eoi_skills)){
+        $db_error[] = 'System eror: cannot create database tables';
+    };
+
+    if (!$result) {
+        $db_error[] = "query error";
+    } elseif (mysqli_num_rows($result) == 0) {
+        $db_error[] = "no skill in the list";
+    } else {
+        while ($row = mysqli_fetch_assoc($result)) {
+            $ref = $row['job_ref'];
+            if (!isset($job_data[$ref])) {
+                $job_data[$ref] = [
+                    'title' => $row['title'],
+                    'skills' => [],
+                ];
+            };
+            if ($row['skill_id'] !== null) {
+                $job_data[$ref]['skills'][] = [
+                    'skill_id' => $row['skill_id'],
+                    'skill_name' => $row['skill_name'],
+                ];
+            };
+        }
+    }
+}
+mysqli_close($conn);
 
 ?>
 
