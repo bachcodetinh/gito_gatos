@@ -269,6 +269,9 @@ details[open] .skill-select-bar span::after {
 }
 
 .edit-job-section .job-info-input label {
+  font-family: var(--iciel-font);
+  letter-spacing: var(--iciel-letter-spacing);
+  color: var(--secondary-color);
   display: block;
   margin-bottom: 8px;
 }
