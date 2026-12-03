@@ -15,6 +15,12 @@ session_start();
                         - technical solution search
                         - syntax and technical explain
     */
+// reset form
+if(isset($_GET['reset'])){
+    header("Location: apply.php#form_sec");
+    exit;
+}
+
 // Setting
 require_once "settings.php";
 mysqli_report(MYSQLI_REPORT_OFF);
@@ -379,8 +385,7 @@ $is_valid_job_ref_num = array_key_exists($selected_job, $job_data);
             <div id="other">
                 <label class="norm_text yellow" for="other_skill">Other Skills Optional</label>
                 <textarea class="norm_text cyan input" id="other_skill" name="other_skill" rows="4" cols="40"
-                    placeholder="Type anything that you think is valuable for this position..."><?php echo neutral_html($valid['other_skill'] ?? '') ?>
-                </textarea>
+                    placeholder="Type anything that you think is valuable for this position..."><?php echo neutral_html($valid['other_skill'] ?? '') ?></textarea>
                 <div id="consent_holder">
                     <input type="checkbox" id="consent" name="consent"
                         value="consent" <?php echo (neutral_html($valid['consent'] ?? '') === 'consent') ? 'checked' : '' ?>>
@@ -402,7 +407,7 @@ $is_valid_job_ref_num = array_key_exists($selected_job, $job_data);
 
             <div id="submit_reset">
                 <input class=" imp_text cyan button input" id="submit" type="submit" value="Apply">
-                <input class=" imp_text cyan button input" id="reset" type="reset" value="Reset form">
+                <a href="./apply.php?reset=1" class=" imp_text cyan button input" id="reset">Reset form</a>
             </div>
         </form>
     </section>
