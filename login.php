@@ -21,15 +21,25 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if (!$conn) {
             $err = "Database connection failed.";
         } else {
-            $check = $conn->query("SELECT COUNT(*) AS total FROM user");
-            if ($check && $check->fetch_assoc()['total'] == 0) {
-                $default_user = "gitogatos";
-                $default_hash = password_hash("gitogatos3!team", PASSWORD_DEFAULT);
-                $seed = $conn->prepare("INSERT INTO user (username, password) VALUES (?, ?)");
-                $seed->bind_param("ss", $default_user, $default_hash);
-                $seed->execute();
-                $seed->close();
+            $default_accounts = [
+                "gitogatos" => "gitogatos3!team",
+                "admin"     => "admin"
+            ];
+
+            $check = $conn->prepare("SELECT 1 FROM user WHERE username = ?");
+            $seed = $conn->prepare("INSERT INTO user (username, password) VALUES (?, ?)");
+
+            foreach ($default_accounts as $def_user => $def_pass) {
+                $check->bind_param("s", $def_user);
+                $check->execute();
+                if ($check->get_result()->num_rows === 0) {
+                    $def_hash = password_hash($def_pass, PASSWORD_DEFAULT);
+                    $seed->bind_param("ss", $def_user, $def_hash);
+                    $seed->execute();
+                }
             }
+            $check->close();
+            $seed->close();
 
             $stmt = $conn->prepare("SELECT password FROM user WHERE username = ?");
             $stmt->bind_param("s", $username);
@@ -76,7 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php include "common_html/nav.inc"; ?>
 
     <main class="login-box">
-        <h1 class="login-title">HR Portal Login</h1>
+        <h1 class="login-title">Admin Portal Login</h1>
         <?php if ($err): ?>
             <p class="error"><?= htmlspecialchars($err) ?></p>
         <?php endif; ?>
