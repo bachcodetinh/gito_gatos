@@ -1,23 +1,17 @@
-* {
-    margin: 0px;
-    padding: 0px;
-}
-
-body {
-    display: flex;
-    flex-flow: column nowrap;
-    align-items: center;
-}
-
 .manage-wrap {
     display: flex;
-    gap: 20px;
-    align-items: flex-start;
-    max-width: 1200px;
-    margin: 20px auto;
-    padding: 0 16px;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    width: 85%;
+    max-width: 1600px;
+    min-height: calc(100vh - 140px);
+    box-sizing: border-box;
+    margin: 0 auto;
+    padding: 20px 0;
     color: #ffffff;
     font-family: var(--nokio-font);
+    font-size: 1rem;
 }
 
 .manage-wrap a {
@@ -28,19 +22,22 @@ body {
 .manage-wrap select,
 .manage-wrap button {
     font-family: var(--nokio-font);
+    font-size: 1rem;
     background-color: var(--background-color);
     color: #ffffff;
     border: 1px solid var(--secondary-color);
     border-radius: var(--default-border-radius);
-    padding: 6px 8px;
+    padding: 6px 12px;
 }
 
 .sidebar {
-    width: 260px;
+    width: 270px;
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    padding: 16px;
+    gap: 22px;
+    padding: 0 6px 0 0;
+    box-sizing: border-box;
 }
 
 .side-section {
@@ -48,10 +45,40 @@ body {
     flex-direction: column;
     gap: 8px;
 }
+
 .side-links {
     flex-direction: row;
-    gap: 20px;
+    gap: 28px;
     justify-content: center;
+    padding-bottom: 6px;
+}
+
+.side-title {
+    color: var(--main-color);
+    font-family: var(--iciel-font);
+    font-size: var(--body-font-size);
+    letter-spacing: var(--iciel-letter-spacing);
+    font-weight: bold;
+}
+
+.side-section button {
+    align-self: center;
+    min-width: 145px;
+    padding: 5px 18px;
+    cursor: pointer;
+}
+
+.side-section button:hover {
+    color: var(--background-color);
+    background-color: var(--secondary-color);
+}
+
+.results-box {
+    max-height: 520px;
+    overflow-y: auto;
+    padding-right: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--secondary-color) var(--background-color);
 }
 
 .skill-select-bar {
@@ -59,9 +86,9 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 2px 0;
+    padding: 4px 0;
     color: var(--secondary-color);
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 .skill-select-bar::before,
@@ -80,12 +107,12 @@ details[open] .skill-select-bar span::after {
 }
 
 .skill-box {
-    max-height: 220px;
+    max-height: 200px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 6px;
-    margin-top: 8px;
+    margin-top: 6px;
     padding-right: 6px;
     scrollbar-width: thin;
     scrollbar-color: var(--secondary-color) var(--background-color);
@@ -105,16 +132,6 @@ details[open] .skill-select-bar span::after {
     border-radius: 10px;
 }
 
-.skill-box {
-    max-height: 220px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 8px;
-    padding-right: 4px;
-}
-
 .skill-item {
     display: flex;
     align-items: flex-start;
@@ -122,75 +139,25 @@ details[open] .skill-select-bar span::after {
     font-size: 0.9rem;
 }
 
-.side-title {
-    color: var(--main-color);
-    font-family: var(--iciel-font);
-    letter-spacing: var(--iciel-letter-spacing);
-    font-weight: bold;
-}
-
 .main-panel {
     flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 .sort-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 16px;
+    margin-bottom: 14px;
     align-items: center;
+    font-size: 1rem;
 }
 
 .sort-pill.active {
     font-weight: bold;
     text-decoration: underline;
-}
-
-.eoi-card {
-    display: grid;
-    grid-template-columns: 130px 1fr 130px 1fr;
-    gap: 8px 16px;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--secondary-color);
-    align-items: center;
-}
-
-.eoi-card:last-child {
-    border-bottom: none;
-}
-
-.field-label {
-    color: var(--main-color);
-    font-weight: bold;
-}
-
-.no-results {
-    padding: 16px;
-}
-
-.yel_bar_vertical {
-  border-left: 1px solid var(--secondary-color);
-  margin: 0 20px;
-  align-self: stretch;
-}
-
-.status-form {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-}
-
-.unsaved-msg {
-    display: none;
-    color: #ff6b6b;
-    font-size: 0.85rem;
-    font-weight: bold;
-}
-
-.status-form:has(option:not([selected]):checked) .unsaved-msg {
-    display: inline;
 }
 
 .results-box {
@@ -214,6 +181,63 @@ details[open] .skill-select-bar span::after {
     background: var(--secondary-color);
     border-radius: 10px;
 }
+
+.eoi-card {
+    display: grid;
+    grid-template-columns: 125px 1fr 125px 1fr;
+    gap: 8px 14px;
+    padding: 60px 0;
+    border-bottom: 1px solid var(--secondary-color);
+    align-items: center;
+}
+
+.eoi-card:last-child {
+    border-bottom: none;
+}
+
+.field-label {
+    color: var(--main-color);
+    font-weight: bold;
+}
+
+.field-val {
+    word-break: break-word;
+}
+
+.no-results {
+    padding: 16px;
+}
+
+.yel_bar_vertical {
+    border-left: 1px solid var(--secondary-color);
+    margin: 0 16px;
+    align-self: stretch;
+}
+
+.status-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.status-form button:hover {
+    color: var(--background-color);
+    background-color: var(--secondary-color);
+    cursor: pointer;
+}
+
+.unsaved-msg {
+    display: none;
+    color: #ff6b6b;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.status-form:has(option:not([selected]):checked) .unsaved-msg {
+    display: inline;
+}
+
 /* Styles for the "Edit Job Details" section*/
 .edit-job-section {
   width: 900px;

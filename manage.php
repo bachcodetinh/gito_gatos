@@ -117,6 +117,11 @@ $res = $stmt->get_result();
             margin: 0;
             margin-top: var(--margin-outer);
         }
+
+        .yel_bar_section {
+            margin-left: auto;
+            margin-right: auto;
+        }
   </style>
 </head>
 <body>
@@ -253,8 +258,8 @@ $res = $stmt->get_result();
 
       <!-- Choose which job to edit -->
       <p class="edit-choose">
-        <a href="manage.php?job=FED01#edit-job" class="button">FED01</a>
-        <a href="manage.php?job=UID02#edit-job" class="button">UID02</a>
+        <a href="manage.php?job=FED01" class="button">FED01</a>
+        <a href="manage.php?job=UID02" class="button">UID02</a>
       </p>
 
 <?php
@@ -335,7 +340,7 @@ $res = $stmt->get_result();
     echo "<p class='edit-error'>Sorry, this job could not be found.</p>";
   } else {
 ?>
-      <form method="post" action="manage.php?job=<?php echo htmlspecialchars($edit_ref); ?>#edit-job" class="editj-job-form">
+      <form method="post" action="manage.php?job=<?php echo htmlspecialchars($edit_ref);?>" class="editj-job-form">
         <p class="job-info-input">
           <label>Ref code</label>
           <strong><em><?php echo htmlspecialchars($edit_ref); ?></em></strong>
