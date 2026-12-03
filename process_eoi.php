@@ -13,7 +13,7 @@
                         - syntax and technical explain -->
 <?php
 session_start();
-
+$page = "confirm";
 // Block direct URL or Get method
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: apply.php#form_sec");
@@ -377,12 +377,34 @@ $conn -> close();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="styles.css" rel="stylesheet">
     <link href="page_css/Apply/apply_var_style.css" rel="stylesheet">
-    <link href="page_css/process_eoi.css" rel="stylesheet">
+    <link href="page_css/Apply/process_eoi.css" rel="stylesheet">
     <title>EOI</title>
+    <style>
+        body {
+            background: repeating-linear-gradient(35deg,
+                    #000000, var(--background-color),
+                    #000000, var(--background-color),
+                    #000000);
+        }
+    </style>
 </head>
 
 <body>
-<?php echo htmlspecialchars((string)$eoi_number); ?>
+<!--Navigation Row-->
+    <?php include 'common_html/nav.inc' ?>
+<!-- EOI number and CTA -->
+    <section>
+        <p class="imp_text cyan">Your application number is: <span class="yellow"><?php echo htmlspecialchars((string)$eoi_number); ?></span></p>
+        <p class="norm_text cyan">Congratulation! Your application is <span class="yellow">submitted</span></p>
+    </section>
+    
+    <div id="end_button">
+        <a class="norm_text cyan button" href="./apply.php">Return to Apply</a>
+        <a class="norm_text cyan button" href="./index">Back to Home</a>
+        <a class="norm_text cyan button" href="./about.php">About Meowdia</a>
+    </div>
+ <!--Footer Content-->
+    <?php include 'common_html/footer.inc' ?>
 </body>
 
 </html>
