@@ -17,11 +17,8 @@ body {
 .login-box {
   width: 30em;
   max-width: 100%;
-  box-sizing: border-box;
-  margin: 144px 0;
-  padding: 50px 60px 60px;
-  border: var(--cyan-border);
-  border-radius: var(--default-border-radius);
+  margin: 40px 0;
+  padding: 50px auto;
   text-align: center;
 }
 
