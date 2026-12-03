@@ -166,6 +166,10 @@ main {
     overflow: hidden;
 }
 
+.work .layer {
+    pointer-events: none;
+}
+
 /* ----------  Description appear when hovering over  ---------- */
 .layer {
     width: 100%;
