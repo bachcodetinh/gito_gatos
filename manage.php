@@ -243,6 +243,7 @@ $res = $stmt->get_result();
         </section>
     </div>
 
+<div class="yel_bar_section"></div>
 <!--EDIT JOB DETAILS (Yen Ngan Bui)
          Separate section: it only uses the jobs table and its own form,
          so it does not change the EOI management part above -->
@@ -370,6 +371,7 @@ $res = $stmt->get_result();
 ?>
 </section>
 <!--END EDIT JOB DETAILS-->
+<div class="yel_bar_section"></div>
     
     <?php include"common_html/footer.inc"; ?>
 </body>
