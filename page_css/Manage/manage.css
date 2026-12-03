@@ -37,7 +37,25 @@
     gap: 8px;
 }
 
+.skill-box {
+    max-height: 220px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+    padding-right: 4px;
+}
+
+.skill-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 0.9rem;
+}
+
 .side-title {
+    cursor: pointer;
     color: #74c0fc;
     font-weight: bold;
 }
