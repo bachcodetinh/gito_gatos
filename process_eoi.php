@@ -400,7 +400,7 @@ $conn -> close();
     
     <div id="end_button">
         <a class="norm_text cyan button" href="./apply.php">Return to Apply</a>
-        <a class="norm_text cyan button" href="./index">Back to Home</a>
+        <a class="norm_text cyan button" href="./index.php">Back to Home</a>
         <a class="norm_text cyan button" href="./about.php">About Meowdia</a>
     </div>
  <!--Footer Content-->
