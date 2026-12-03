@@ -132,7 +132,7 @@ $is_valid_job_ref_num = array_key_exists($selected_job, $job_data);
 
         <!--Import Timelapse Video-->
 
-        <video width="640" height="360" autoplay loop muted class="video">
+        <video width="640" height="360" autoplay controls loop muted class="video">
             <source src="Media/Apply/timelapse_small.mp4" type="video/mp4">
             Your browser does not support the video tag
         </video>
