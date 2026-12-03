@@ -55,12 +55,35 @@ $res = mysqli_query($conn, $sql);
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="page_css/Manage/manage.css">
     <style>
-    body {
-            background: repeating-linear-gradient(35deg,
-                    #000000, var(--background-color),
-                    #000000, var(--background-color),
-                    #000000, var(--background-color),
-                    #000000);
+        body {
+            background: linear-gradient(
+                20deg,
+                #000 0%,
+                #06202b 25%,
+                #000 50%,
+                #06202b 75%,
+                #000 100%
+            );
+        }
+
+        .nav-search input::placeholder {
+            font-family: var(--nokio-font);
+        }
+
+        .main-nav a {
+            color: var(--main-color);
+            font-family: var(--nokio-font);
+        }
+
+        .norm_text {
+            font-family: var(--nokio-font);
+            font-size: var(--body-font-size);
+            letter-spacing: var(--nokio-spacing);
+        }
+
+        .nav-row {
+            margin: 0;
+            margin-top: var(--margin-outer);
         }
   </style>
 </head>
@@ -136,7 +159,7 @@ $res = mysqli_query($conn, $sql);
                 <button name="del">Delete</button>
             </form>
         </aside>
-<div class="yel_bar_vertical"></div>
+    <div class="yel_bar_vertical"></div>
         <section class="main-panel">
             <div class="sort-bar">
                 <span>Sort by:</span>

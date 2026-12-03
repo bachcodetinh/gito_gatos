@@ -74,6 +74,7 @@
 .sort-bar {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 10px;
     margin-bottom: 12px;
     align-items: center;
@@ -84,15 +85,11 @@
     text-decoration: underline;
 }
 
-.results-box {
-    border: 1px solid var(--secondary-color);
-}
-
 .eoi-card {
     display: grid;
     grid-template-columns: 130px 1fr 130px 1fr;
     gap: 8px 16px;
-    padding: 16px;
+    padding: 20px 0;
     border-bottom: 1px solid var(--secondary-color);
     align-items: center;
 }
@@ -102,7 +99,7 @@
 }
 
 .field-label {
-    color: #74c0fc;
+    color: var(--main-color);
     font-weight: bold;
 }
 
@@ -114,6 +111,8 @@
   border-left: 1px solid var(--secondary-color);
   margin: 0 20px;
   align-self: stretch;
+}
+
 .status-form {
     display: flex;
     flex-wrap: wrap;
