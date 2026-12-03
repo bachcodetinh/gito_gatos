@@ -83,6 +83,10 @@ $res = $stmt->get_result();
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="page_css/Manage/manage.css">
     <style>
+        * {
+            margin: 0;
+        }
+
         body {
             background: linear-gradient(
                 20deg,
@@ -155,13 +159,16 @@ $res = $stmt->get_result();
             </form>
 
             <form class="side-section" method="get" novalidate>
+                <span class="side-title">Filter by Skills</span>
                 <input type="hidden" name="ref" value="<?=htmlspecialchars($ref)?>">
                 <input type="hidden" name="fn" value="<?=htmlspecialchars($fn)?>">
                 <input type="hidden" name="ln" value="<?=htmlspecialchars($ln)?>">
                 <input type="hidden" name="sort" value="<?=htmlspecialchars($sort)?>">
                 <input type="hidden" name="dir" value="<?=htmlspecialchars($dir)?>">
                 <details <?=$sel_sk?'open':''?>>
-                    <summary class="side-title">Filter by Skills</summary>
+                    <summary class="skill-select-bar">
+                        <span><?=$sel_sk ? count($sel_sk) . ' selected' : 'Select Skills'?></span>
+                    </summary>
                     <div class="skill-box">
                         <?php while ($sk = $all_skills->fetch_assoc()) { ?>
                             <label class="skill-item">
