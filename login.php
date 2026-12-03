@@ -76,7 +76,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php include "common_html/nav.inc"; ?>
 
     <main class="login-box">
-        <h1 class="login-title">HR Portal Login</h1>
+        <h1 class="login-title">Admin Portal Login</h1>
         <?php if ($err): ?>
             <p class="error"><?= htmlspecialchars($err) ?></p>
         <?php endif; ?>
