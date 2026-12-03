@@ -77,15 +77,18 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
 
 <?php
   if (!$conn) {
-    echo "<p class='job-message'>Meow! Our cat chewed through the database cable. Try again later!</p>";
+    echo "<p class='job-message'>Meow! Our cat chewed through the database cable. Try again later!<br>"
+       . "<span>(We cannot connect to the database right now. Please try again later)</span></p>";
   } else {
     $sql = "SELECT * FROM jobs ORDER BY job_ref";
     $result = mysqli_query($conn, $sql);
 
     if (!$result) {
-      echo "<p class='job-message'>A cat walked across the keyboard and broke the query. Debugging meow...</p>";
+      echo "<p class='job-message'>A cat walked across the keyboard and broke the query.<br>"
+         . "<span>(Something went wrong while loading the jobs. Please try again later)</span></p>";
     } elseif (mysqli_num_rows($result) == 0) {
-      echo "<p class='job-message'>No positions open. We are simply too purr-fect to hire right now.</p>";
+      echo "<p class='job-message'>No positions open. We are simply too purr-fect to hire right now.<br>"
+         . "<span>(There are no open positions at the moment. Please check back soon)</span></p>";
     } else {
 
       $fed = mysqli_fetch_assoc($result);
