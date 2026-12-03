@@ -15,24 +15,31 @@ if (isset($_POST['upd']) && in_array($_POST['st'] ?? '', ['New', 'Current', 'Fin
 }
 
 $jobs = mysqli_query($conn, "SELECT job_ref, title FROM jobs ORDER BY job_ref");
+$all_skills = mysqli_query($conn, "SELECT skill_id, job_ref, skill_name FROM job_skills ORDER BY job_ref, skill_name");
 
-$ref  = trim($_GET['ref'] ?? '');
-$fn   = trim($_GET['fn'] ?? '');
-$ln   = trim($_GET['ln'] ?? '');
-$sort = in_array($_GET['sort'] ?? '', ['EOInumber', 'job_ref', 'first_name', 'last_name', 'status']) ? $_GET['sort'] : 'EOInumber';
-$dir  = ($_GET['dir'] ?? '') === 'DESC' ? 'DESC' : 'ASC';
+$ref    = trim($_GET['ref'] ?? '');
+$fn     = trim($_GET['fn'] ?? '');
+$ln     = trim($_GET['ln'] ?? '');
+$sel_sk = array_map('intval', $_GET['sk'] ?? []);
+$sort   = in_array($_GET['sort'] ?? '', ['EOInumber', 'job_ref', 'first_name', 'last_name', 'status', 'skill_count']) ? $_GET['sort'] : 'EOInumber';
+$dir    = ($_GET['dir'] ?? '') === 'DESC' ? 'DESC' : 'ASC';
 
 $w = [];
 if ($ref !== '') $w[] = "e.job_ref='" . mysqli_real_escape_string($conn, $ref) . "'";
 if ($fn !== '')  $w[] = "e.first_name LIKE '%" . mysqli_real_escape_string($conn, $fn) . "%'";
 if ($ln !== '')  $w[] = "e.last_name LIKE '%" . mysqli_real_escape_string($conn, $ln) . "%'";
+foreach ($sel_sk as $sid) {
+    $w[] = "EXISTS (SELECT 1 FROM eoi_skills es2 WHERE es2.EOInumber = e.EOInumber AND es2.skill_id = $sid)";
+}
 $where = $w ? "WHERE " . implode(" AND ", $w) : "";
+
+$order_by = $sort === 'skill_count' ? "COUNT(DISTINCT es.skill_id) $dir, e.EOInumber ASC" : "e.$sort $dir";
 
 $sql = "SELECT e.*, GROUP_CONCAT(js.skill_name SEPARATOR ', ') AS skills
         FROM eoi e
         LEFT JOIN eoi_skills es ON e.EOInumber = es.EOInumber
         LEFT JOIN job_skills js ON es.skill_id = js.skill_id
-        $where GROUP BY e.EOInumber ORDER BY e.$sort $dir";
+        $where GROUP BY e.EOInumber ORDER BY $order_by";
 $res = mysqli_query($conn, $sql);
 ?>
 
@@ -60,6 +67,11 @@ $res = mysqli_query($conn, $sql);
 
             <form class="side-section" method="get" novalidate>
                 <span class="side-title">Job Ref</span>
+                <input type="hidden" name="fn" value="<?=htmlspecialchars($fn)?>">
+                <input type="hidden" name="ln" value="<?=htmlspecialchars($ln)?>">
+                <input type="hidden" name="sort" value="<?=htmlspecialchars($sort)?>">
+                <input type="hidden" name="dir" value="<?=htmlspecialchars($dir)?>">
+                <?php foreach ($sel_sk as $sid) { ?><input type="hidden" name="sk[]" value="<?=$sid?>"><?php } ?>
                 <select name="ref">
                     <option value="">-- All Jobs --</option>
                     <?php while ($j = $jobs->fetch_assoc()) { ?>
@@ -73,9 +85,33 @@ $res = mysqli_query($conn, $sql);
 
             <form class="side-section" method="get" novalidate>
                 <span class="side-title">Applicant Name</span>
+                <input type="hidden" name="ref" value="<?=htmlspecialchars($ref)?>">
+                <input type="hidden" name="sort" value="<?=htmlspecialchars($sort)?>">
+                <input type="hidden" name="dir" value="<?=htmlspecialchars($dir)?>">
+                <?php foreach ($sel_sk as $sid) { ?><input type="hidden" name="sk[]" value="<?=$sid?>"><?php } ?>
                 <input name="fn" value="<?=htmlspecialchars($fn)?>" placeholder="First name">
                 <input name="ln" value="<?=htmlspecialchars($ln)?>" placeholder="Last name">
                 <button>List by Name</button>
+            </form>
+
+            <form class="side-section" method="get" novalidate>
+                <input type="hidden" name="ref" value="<?=htmlspecialchars($ref)?>">
+                <input type="hidden" name="fn" value="<?=htmlspecialchars($fn)?>">
+                <input type="hidden" name="ln" value="<?=htmlspecialchars($ln)?>">
+                <input type="hidden" name="sort" value="<?=htmlspecialchars($sort)?>">
+                <input type="hidden" name="dir" value="<?=htmlspecialchars($dir)?>">
+                <details <?=$sel_sk?'open':''?>>
+                    <summary class="side-title">Filter by Skills</summary>
+                    <div class="skill-box">
+                        <?php while ($sk = $all_skills->fetch_assoc()) { ?>
+                            <label class="skill-item">
+                                <input type="checkbox" name="sk[]" value="<?=$sk['skill_id']?>" <?=in_array((int)$sk['skill_id'], $sel_sk)?'checked':''?>>
+                                <?=htmlspecialchars($sk['job_ref'].': '.$sk['skill_name'])?>
+                            </label>
+                        <?php } ?>
+                    </div>
+                </details>
+                <button>Apply Skills</button>
             </form>
 
             <form class="side-section" method="post" novalidate>
@@ -95,9 +131,9 @@ $res = mysqli_query($conn, $sql);
         <section class="main-panel">
             <div class="sort-bar">
                 <span>Sort by:</span>
-                <?php foreach (['EOInumber'=>'EOI Num','job_ref'=>'Job Ref','first_name'=>'First Name','last_name'=>'Last Name','status'=>'Status'] as $col=>$lbl) {
+                <?php foreach (['EOInumber'=>'EOI Num','job_ref'=>'Job Ref','first_name'=>'First Name','last_name'=>'Last Name','skill_count'=>'Skills (Least/Most)','status'=>'Status'] as $col=>$lbl) {
                     $nd = ($sort === $col && $dir === 'ASC') ? 'DESC' : 'ASC';
-                    $q = http_build_query(['ref'=>$ref, 'fn'=>$fn, 'ln'=>$ln, 'sort'=>$col, 'dir'=>$nd]);
+                    $q = http_build_query(['ref'=>$ref, 'fn'=>$fn, 'ln'=>$ln, 'sk'=>$sel_sk, 'sort'=>$col, 'dir'=>$nd]);
                     $ar = $sort === $col ? ($dir === 'ASC' ? ' ↑' : ' ↓') : '';
                 ?>
                     <a class="sort-pill <?=$sort===$col?'active':''?>" href="?<?=$q?>"><?=$lbl.$ar?></a>
