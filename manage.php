@@ -47,13 +47,22 @@ $res = mysqli_query($conn, $sql);
     <link rel="icon" type="image/x-icon" href="Media/Navigation_bar/logo-ngan.svg">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="page_css/Manage/manage.css">
+    <style>
+    body {
+            background: repeating-linear-gradient(35deg,
+                    #000000, var(--background-color),
+                    #000000, var(--background-color),
+                    #000000, var(--background-color),
+                    #000000);
+        }
+  </style>
 </head>
 <body>
     <?php include"common_html/nav.inc"; ?>
 
     <div class="manage-wrap">
         <aside class="sidebar">
-            <div class="side-section">
+            <div class="side-section side-links">
                 <a href="manage.php">List All EOIs</a>
                 <a href="logout.php">Logout</a>
             </div>
@@ -91,7 +100,7 @@ $res = mysqli_query($conn, $sql);
                 <button name="del">Delete</button>
             </form>
         </aside>
-
+<div class="yel_bar_vertical"></div>
         <section class="main-panel">
             <div class="sort-bar">
                 <span>Sort by:</span>

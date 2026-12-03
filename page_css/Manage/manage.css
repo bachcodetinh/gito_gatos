@@ -6,18 +6,21 @@
     margin: 20px auto;
     padding: 0 16px;
     color: #ffffff;
+    font-family: var(--nokio-font);
 }
 
 .manage-wrap a {
-    color: #ffd43b;
+    color: var(--secondary-color);
 }
 
 .manage-wrap input,
 .manage-wrap select,
 .manage-wrap button {
-    background-color: #1c1c1c;
+    font-family: var(--nokio-font);
+    background-color: var(--background-color);
     color: #ffffff;
-    border: 1px solid #ffd43b;
+    border: 1px solid var(--secondary-color);
+    border-radius: var(--default-border-radius);
     padding: 6px 8px;
 }
 
@@ -26,8 +29,6 @@
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    border: 1px solid #ffd43b;
     padding: 16px;
 }
 
@@ -36,9 +37,16 @@
     flex-direction: column;
     gap: 8px;
 }
+.side-links {
+    flex-direction: row;
+    gap: 20px;
+    justify-content: center;
+}
 
 .side-title {
-    color: #74c0fc;
+    color: var(--main-color);
+    font-family: var(--iciel-font);
+    letter-spacing: var(--iciel-letter-spacing);
     font-weight: bold;
 }
 
@@ -60,7 +68,7 @@
 }
 
 .results-box {
-    border: 1px solid #ffd43b;
+    border: 1px solid var(--secondary-color);
 }
 
 .eoi-card {
@@ -68,7 +76,7 @@
     grid-template-columns: 130px 1fr 130px 1fr;
     gap: 8px 16px;
     padding: 16px;
-    border-bottom: 1px solid #ffd43b;
+    border-bottom: 1px solid var(--secondary-color);
     align-items: center;
 }
 
@@ -83,6 +91,12 @@
 
 .no-results {
     padding: 16px;
+}
+
+.yel_bar_vertical {
+  border-left: 1px solid var(--secondary-color);
+  margin: 0 20px;
+  align-self: stretch;
 }
 
 /* Styles for the "Edit Job Details" section*/
