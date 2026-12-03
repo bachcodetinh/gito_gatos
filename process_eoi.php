@@ -1,17 +1,23 @@
-<!-- filename: process_eoi.php
-    author: le ba cao minh
-
-    created: October 8, 2026
-    last modified: November 27, 2026
-    description: process file for EOIs submitted from apply page
-
-    AI acknowledgement: Cao Minh use Claude and Gemini for:
-                        - cross checking requirements with project descriptions.
-                        - debugging
-                        - program task planning
-                        - technical solution search
-                        - syntax and technical explain -->
 <?php
+/* 
+filename: process_eoi.php
+author: le ba cao minh
+
+created: October 8, 2026
+last modified: December 4, 2026
+description: process file for EOIs submitted from apply page
+
+AI acknowledgement: Cao Minh use Claude and Gemini for:
+                    - cross checking requirements with project descriptions.
+                    - debugging
+                    - program task planning
+                    - technical solution search
+                    - syntax and technical explain
+*/
+
+/* ----------------------------------------------------------------
+                    Session Initialization
+----------------------------------------------------------------*/
 session_start();
 $page = "confirm";
 // Block direct URL or Get method
@@ -20,6 +26,9 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     exit;
 }
 
+/* ----------------------------------------------------------------
+                    Helper Functions
+----------------------------------------------------------------*/
 // Input cleaning functions
 function clean_string(string $data): string
 {
@@ -59,10 +68,13 @@ function string_max_length(string $str, int $max): bool
     return FALSE;
 }
 
-// error array 
+/* ----------------------------------------------------------------
+                    Input Data Gathering
+----------------------------------------------------------------*/
+// error array that gather every error messages
 $error = [];
 
-// everything the user filled in the form
+// everything the user filled in the form put in an associative array
 $filled = [
     'last_name' => clean_string('L_name'),
     'first_name' => clean_string('F_name'),
@@ -80,7 +92,9 @@ $filled = [
     'consent' => clean_string('consent'),
 ];
 
-// input validation
+/* ----------------------------------------------------------------
+                    Server-side Input Validation
+----------------------------------------------------------------*/
 // first name
 if ($filled['first_name'] === '') {
     $error[] = 'You need to enter your first name.';
@@ -129,6 +143,7 @@ if ($filled['gender'] === '') {
 } elseif (!in_array($filled['gender'], $allowed_gender, TRUE)) {
     $error[] = 'Your gender choice is not valid.';
 };
+
 // email
 if ($filled['email'] === '') {
     $error[] = 'You need to enter your email.';
@@ -137,6 +152,7 @@ if ($filled['email'] === '') {
 } elseif (filter_var($filled['email'], FILTER_VALIDATE_EMAIL) === FALSE) {
     $error[] = 'Your email format is not valid.';
 };
+
 // phone number
 $pattern = '/^[0-9]{8,12}$/';
 if ($filled['phone'] === '') {
@@ -150,12 +166,14 @@ if ($filled['street'] === '') {
 } elseif (mb_strlen($filled['street']) > 40) {
     $error[] = 'Your street address is longer than 40 characters.';
 }
+
 // suburb
 if ($filled['suburb'] === '') {
     $error[] = 'You need to enter your sub-urban address.';
 } elseif (mb_strlen($filled['suburb']) > 40) {
     $error[] = 'Your sub-urban address is longer than 40 characters.';
 }
+
 // state $ post code 
 $allowed_state = ['VIC', 'NSW', 'QLD', 'NT', 'WA', 'SA', 'TAS', 'ACT'];
 $state_valid = FALSE;
@@ -192,6 +210,7 @@ if ($post_code_valid && $state_valid) {
         $error[] = 'Your post code does not match your state.';
     }
 };
+
 // empty reference number
 if ($filled['ref_num'] === '') {
     $error[] = 'You need to choose your job reference number.';
@@ -211,18 +230,19 @@ if ($filled['consent'] === '') {
     $error[] = 'Your consent input is not valid.';
 };
 
-// delete old inputs (if there's any) and then INSERT into MySQL
-unset($_SESSION['flash_error'], $_SESSION['flash_valid']);
-
+/* ----------------------------------------------------------------
+                    Database Connection
+----------------------------------------------------------------*/
 require_once "settings.php";
 mysqli_report(MYSQLI_REPORT_OFF);
 $conn = mysqli_connect($host, $user, $pwd, $sql_db);
-// database error
-$db_error = [];
 
 if (!$conn) {
-    $db_error[] = "no database connection";
-    header('Location: apply.php');
+    $error[] = "Our system is temporarily unavailable. 
+    Please try submitting your application again later.";
+    header('Location: apply.php#form_sec');
+    $_SESSION['flash_error'] = $error;
+    $_SESSION['flash_valid'] = $filled;
     exit;
 } else {
     // creating tables if they're not existed
@@ -273,18 +293,16 @@ if (!$conn) {
         !mysqli_query($conn, $sql_job_skills) ||
         !mysqli_query($conn, $sql_eoi) ||
         !mysqli_query($conn, $sql_eoi_skills)){
-        $db_error[] = 'System eror: cannot create database tables';
+        $error[] = 'System eror: cannot create database tables';
     };
 }
 
+
+/* ----------------------------------------------------------------
+                    Cross check skill list, ref num with database
+----------------------------------------------------------------*/
 // Skill list validation
-if (!empty($db_error)) {
-    foreach($db_error as $err) {
-        echo "<p>{$err}</p>";
-    }
-    mysqli_close($conn);
-    exit;
-} else {
+if (empty($error)) {
     $stmt = $conn->prepare("
         SELECT j.job_ref, js.skill_id 
         FROM jobs j 
@@ -309,7 +327,8 @@ if (!empty($db_error)) {
         } else {
             foreach ($filled['skills'] as $skill_id){
                 if (!in_array($skill_id, $valid_skill_ids, true)){
-                    $error[] = 'Your skill does not exist in our skill list.';
+                    $error[] = 'Your skill does not exist in our skill list. 
+                    Or you ticked the skill that is not belong to your position.';
                     break;
                 }
             }
@@ -317,6 +336,9 @@ if (!empty($db_error)) {
     }
 }
 
+/* ----------------------------------------------------------------
+                    Error Handling
+----------------------------------------------------------------*/
 // send error and valid inputs back to apply
 if (!empty($error)) {
     mysqli_close($conn);
@@ -326,6 +348,9 @@ if (!empty($error)) {
     exit;
 }
 
+/* ----------------------------------------------------------------
+                    Insert Data ONLY when ther's no error
+----------------------------------------------------------------*/
 // save validated data to the database
 $mysql_dob = $dob -> format('Y-m-d');
 $sql_insert = "
@@ -367,8 +392,14 @@ foreach ($filled['skills'] as $sid){
 }
 $stmt_skill -> close();
 $conn -> close();
+
+// delete old inputs (if there's any)
+unset($_SESSION['flash_error'], $_SESSION['flash_valid']);
 ?>
 
+<!-- ----------------------------------------------------------------
+                    HTML User Interface
+---------------------------------------------------------------- -->
 <!DOCTYPE html>
 <html lang="en">
 

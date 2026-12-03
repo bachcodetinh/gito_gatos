@@ -1,55 +1,67 @@
 <?php
+/* 
+filename: apply.php
+author: le ba cao minh
+
+created: September 21, 2026
+last modified: December 4, 2026
+description: php file for apply page
+
+AI acknowledgement: Cao Minh use Claude and Gemini for:
+                    - cross checking requirements with project descriptions.
+                    - debugging
+                    - program task planning
+                    - technical solution search
+                    - syntax and technical explain
+*/
+
+/* ----------------------------------------------------------------
+                    Session Initialization
+----------------------------------------------------------------*/
 session_start();
-/*
-    filename: apply.php
-    author: le ba cao minh
+// page tag
+$page = "apply";
 
-    created: October 8, 2026
-    last modified: November 27, 2026
-    description: php file for apply page
-
-    AI acknowledgement: Cao Minh use Claude and Gemini for:
-                        - cross checking requirements with project descriptions.
-                        - debugging
-                        - program task planning
-                        - technical solution search
-                        - syntax and technical explain
-    */
 // reset form
 if(isset($_GET['reset'])){
     header("Location: apply.php#form_sec");
     exit;
 }
 
-// Setting
-require_once "settings.php";
-mysqli_report(MYSQLI_REPORT_OFF);
-$conn = mysqli_connect($host, $user, $pwd, $sql_db);
-
-// page tag
-$page = "apply";
-
 // error and valid input handling
 $error = $_SESSION['flash_error'] ?? [];
 $valid = $_SESSION['flash_valid'] ?? [];
 
+// database error
+$db_error = [];
+
+// Skill list array
+$job_data = [];
+
 // delete old inputs (if there's any) and then INSERT into MySQL
 unset($_SESSION['flash_error'], $_SESSION['flash_valid']);
 
+/* ----------------------------------------------------------------
+                    Helper Functions
+----------------------------------------------------------------*/
 // helper neutralize html function
 function neutral_html(string $str): string
 {
     return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
 }
 
-// database error
-$db_error = '';
+/* ----------------------------------------------------------------
+                    Database Connection
+----------------------------------------------------------------*/
+require_once "settings.php";
+mysqli_report(MYSQLI_REPORT_OFF);
+$conn = mysqli_connect($host, $user, $pwd, $sql_db);
 
-// Skill list array
-$job_data = [];
-
+/* ----------------------------------------------------------------
+                    Import job & skill from database
+----------------------------------------------------------------*/
 if (!$conn) {
-    $db_error = "no database connection";
+    $db_error[] = "No database connection";
 } else {
     $sql = "SELECT s.skill_id, s.skill_name, j.job_ref, j.title
     FROM job_skills s 
@@ -57,9 +69,9 @@ if (!$conn) {
     ORDER BY j.job_ref, s.skill_id";
     $result = mysqli_query($conn, $sql);
     if (!$result) {
-        $db_error = "query error";
+        $db_error[] = "Query error";
     } elseif (mysqli_num_rows($result) == 0) {
-        $db_error = "no skill in the list";
+        $db_error[] = "No skill in the list";
     } else {
         while ($row = mysqli_fetch_assoc($result)) {
             $ref = $row['job_ref'];
@@ -80,16 +92,19 @@ if (!$conn) {
     mysqli_close($conn);
 }
 
-// check job ref number
+/* ----------------------------------------------------------------
+                    Check job ref number
+----------------------------------------------------------------*/
 $selected_job = $valid['ref_num'] ?? $_GET['job_ref'] ?? '';
 $selected_job = trim(strtoupper($selected_job));
 $is_valid_job_ref_num = array_key_exists($selected_job, $job_data);
 
 ?>
-
+<!-- ----------------------------------------------------------------
+                    HTML User Interface
+---------------------------------------------------------------- -->
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -336,7 +351,7 @@ $is_valid_job_ref_num = array_key_exists($selected_job, $job_data);
                 </div>
             </div>
             <div id="skill_list">
-                <?php if ($db_error === ''): ?>
+                <?php if (empty($db_error)): ?>
                     <?php if ($is_valid_job_ref_num): ?>
                         <fieldset class="skill_list">
                             <legend class="sub_heading cyan"><?= neutral_html($job_data[$selected_job]['title']) ?> (<?= neutral_html($selected_job) ?>)</legend>
@@ -377,8 +392,10 @@ $is_valid_job_ref_num = array_key_exists($selected_job, $job_data);
                         <?php endforeach; ?>
                     <?php endif; ?>
                 <?php else: ?>
-                    <p class="norm_text cyan">Meow!<span class="yellow">No database connected.</span>
-                        Our cat chewed through the database cable. Try again later!</p>
+                    <?php foreach($db_error as $er): ?>
+                            <em class="imp_text yellow">Database Errors: </em>
+                            <p class="norm_text cyan"><?= neutral_html($er)?><span class="yellow"> X</span></p>
+                    <?php endforeach; ?>
                 <?php endif; ?>
             </div>
 
