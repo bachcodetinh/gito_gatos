@@ -332,8 +332,8 @@ $is_valid_job_ref_num = array_key_exists($selected_job, $job_data);
             <div id="skill_list">
                 <?php if ($db_error === ''): ?>
                     <?php if ($is_valid_job_ref_num): ?>
-                        <fieldset>
-                            <legend class="sub_heading cyan"><?= neutral_html($job_data[$selected_job]['title']) ?> (<?= neutral_html($is_valid_job_ref_num) ?>)</legend>
+                        <fieldset class="skill_list">
+                            <legend class="sub_heading cyan"><?= neutral_html($job_data[$selected_job]['title']) ?> (<?= neutral_html($selected_job) ?>)</legend>
                             <em class="norm_text yellow">Select all that applied</em>
                             <?php foreach ($job_data[$selected_job]['skills'] as $skill): ?>
                                 <p class="norm_text cyan">
@@ -351,7 +351,7 @@ $is_valid_job_ref_num = array_key_exists($selected_job, $job_data);
                         </fieldset>
                     <?php else: ?>
                         <?php foreach($job_data as $job_ref => $job_skill): ?>
-                            <fieldset>
+                            <fieldset class="skill_list">
                                 <legend class="sub_heading cyan"><?= neutral_html($job_skill['title'])?>(<?= neutral_html($job_ref) ?>)</legend>
                                 <em class="norm_text yellow">Select all that applied</em>
                                 <?php foreach ($job_skill['skills'] as $skill): ?>
