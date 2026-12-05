@@ -193,6 +193,12 @@ aside.benefits input.benefits-check {
   color: var(--secondary-color);
 }
 
+#tab-fed:focus-visible ~ .switch-bar label[for="tab-fed"],
+#tab-uid:focus-visible ~ .switch-bar label[for="tab-uid"] {
+  outline: 3px dashed var(--secondary-color);
+  outline-offset: 4px;
+}
+
 .job {
   font-size: var(--body-font-size);
   display: none;
@@ -378,7 +384,18 @@ aside.benefits input.benefits-check {
     border-radius: 1.5rem;
     text-align: left;
   }
- 
+
+  aside.benefits input.benefits-check {
+    display: block;
+    position: absolute;
+    opacity: 0;
+  }
+
+  .benefits-check:focus-visible ~ h2 .benefits-button {
+    outline: 3px dashed var(--secondary-color);
+    outline-offset: 4px;
+  }
+
   .positions {
     margin-right: 0;
   }

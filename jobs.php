@@ -3,9 +3,9 @@
   mysqli_report(MYSQLI_REPORT_OFF);
   $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
   // Which job tab to open (search.php "View details" sends jobs.php?job=UID02)
-  $open_job = "FED01";//default: Front-End Developer
-  if (isset($_GET["job"]) && $_GET["job"] == "UID02") {
-    $open_job = "UID02";
+  $open_job = "";
+  if (isset($_GET["job"])) {
+    $open_job = $_GET["job"];
   }
 ?>
 <!--
@@ -74,7 +74,6 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
     <!-- Available positions -->
     <section class="positions" aria-labelledby="positions-heading">
       <h2 id="positions-heading" class="pill-heading">Available Positions</h2>
-
 <?php
   if (!$conn) {
     echo "<p class='job-message'>Meow! Our cat chewed through the database cable. Try again later!<br>"
@@ -93,10 +92,14 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
 
       $fed = mysqli_fetch_assoc($result);
       $uid = mysqli_fetch_assoc($result);
+
+      //Ref codes come from the database
+      $fed_ref = $fed["job_ref"];
+      $uid_ref = $uid["job_ref"];
 ?>
       <!-- Hidden radio buttons -->
-      <input type="radio" name="job" id="tab-fed" class="tab-radio" <?php if ($open_job == "FED01") echo "checked"; ?>>
-      <input type="radio" name="job" id="tab-uid" class="tab-radio" <?php if ($open_job == "UID02") echo "checked"; ?>>
+      <input type="radio" name="job" id="tab-fed" class="tab-radio" <?php if ($open_job != $uid_ref) echo "checked"; ?>>
+      <input type="radio" name="job" id="tab-uid" class="tab-radio" <?php if ($open_job == $uid_ref) echo "checked"; ?>>
 
       <!-- Switch bar: clicking a label checks its radio button -->
       <div class="switch-bar">
@@ -122,7 +125,7 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
           <ol>
              <?php
               //Responsibilities of FED01
-              $sql = "SELECT responsibility FROM job_responsibilities WHERE job_ref = 'FED01' ORDER BY id";
+              $sql = "SELECT responsibility FROM job_responsibilities WHERE job_ref = '$fed_ref' ORDER BY id";
               $list = mysqli_query($conn, $sql);
               if ($list) {
                 while ($item = mysqli_fetch_assoc($list)) {
@@ -138,7 +141,7 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
           <ul>
             <?php
               //Essential requirements of FED01
-              $sql = "SELECT requirement FROM job_requirements WHERE job_ref = 'FED01' AND type = 'essential' ORDER BY id";
+              $sql = "SELECT requirement FROM job_requirements WHERE job_ref = '$fed_ref' AND type = 'essential' ORDER BY id";
               $list = mysqli_query($conn, $sql);
               if ($list) {
                 while ($item = mysqli_fetch_assoc($list)) {
@@ -154,7 +157,7 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
           <ul>
              <?php
               //Preferable requirements of FED01
-              $sql = "SELECT requirement FROM job_requirements WHERE job_ref = 'FED01' AND type = 'preferable' ORDER BY id";
+              $sql = "SELECT requirement FROM job_requirements WHERE job_ref = '$fed_ref' AND type = 'preferable' ORDER BY id";
               $list = mysqli_query($conn, $sql);
               if ($list) {
                 while ($item = mysqli_fetch_assoc($list)) {
@@ -185,7 +188,7 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
           <ol>
             <?php
               //Responsibilities of UID02
-              $sql = "SELECT responsibility FROM job_responsibilities WHERE job_ref = 'UID02' ORDER BY id";
+               $sql = "SELECT responsibility FROM job_responsibilities WHERE job_ref = '$uid_ref' ORDER BY id";
               $list = mysqli_query($conn, $sql);
               if ($list) {
                 while ($item = mysqli_fetch_assoc($list)) {
@@ -201,7 +204,7 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
           <ul>
             <?php
               //Essential requirements of UID02
-              $sql = "SELECT requirement FROM job_requirements WHERE job_ref = 'UID02' AND type = 'essential' ORDER BY id";
+              $sql = "SELECT requirement FROM job_requirements WHERE job_ref = '$uid_ref' AND type = 'essential' ORDER BY id";
               $list = mysqli_query($conn, $sql);
               if ($list) {
                 while ($item = mysqli_fetch_assoc($list)) {
@@ -217,7 +220,7 @@ AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against th
           <ul>
             <?php
               //Preferable requirements of UID02
-              $sql = "SELECT requirement FROM job_requirements WHERE job_ref = 'UID02' AND type = 'preferable' ORDER BY id";
+              $sql = "SELECT requirement FROM job_requirements WHERE job_ref = '$uid_ref' AND type = 'preferable' ORDER BY id";
               $list = mysqli_query($conn, $sql);
               if ($list) {
                 while ($item = mysqli_fetch_assoc($list)) {
