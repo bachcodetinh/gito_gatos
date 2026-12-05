@@ -27,7 +27,7 @@
 
 * **Static Prototype (GitHub Pages):** [https://bachcodetinh.github.io/gito_gatos/](https://bachcodetinh.github.io/gito_gatos/)
 * **GitHub Repository:** [https://github.com/bachcodetinh/gito_gatos](https://github.com/bachcodetinh/gito_gatos)
-* **Jira Project Board:** `[Insert your Jira Board URL here]`
+* **Jira Project Board:** [https://btyenngan6608.atlassian.net/browse/COS26P1](https://btyenngan6608.atlassian.net/browse/COS26P1)
 
 ---
 
@@ -108,7 +108,7 @@ gito_gatos/
 | Name | Student ID | Role | Primary Responsibilities |
 | :--- | :--- | :--- | :--- |
 | `Lê Bá Cao Minh`<br>`(Mon Le)` | `SWC00082`<br>`106913544` | Tech Lead <br> UI/UX <br> Developer| `apply.php`, `process_eoi.php`, 3NF Database Schema (`eoi`, `eoi_skills`, `job_skills`), Dynamic Skill Management (`manage.php`), UI/UX & Media Assets |
-| `Bùi Thụy Yến Ngân (Bo Bui)` | `[ID]` | Project Manager & UI/UX | `jobs.php`, `search.php`, `settings.php`, Database Schema (`jobs`, `job_requirements`, `job_responsibilities`), Job Editing (`manage.php`), UI/UX & Media Assets |
+| `Bùi Thụy Yến Ngân (Bo Bui)` | `SWC00062`<br>`106913256` | Project Manager & UI/UX | `jobs.php`, `search.php`, `settings.php`, Database Schema (`jobs`, `job_requirements`, `job_responsibilities`), Job Editing (`manage.php`), UI/UX & Media Assets |
 | `Nguyễn Hoàng Đăng Dương` | `[ID]` | Developer | `index.php`, `about.php`, `login.php` (Authentication), Database Schema (`members`, `contributions`), EOI Management (`manage.php`), Modular Templates (`common_html/`) |
 
 ### Acknowledgements & Credits
