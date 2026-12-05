@@ -40,4 +40,10 @@ function string_max_length(string $str, int $max): bool
     };
     return FALSE;
 }
+
+// helper neutralize html function
+function neutral_html(string $str): string
+{
+    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+}
 ?>

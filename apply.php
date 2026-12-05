@@ -21,6 +21,7 @@ AI acknowledgement: Cao Minh use Claude and Gemini for:
 session_start();
 // page tag
 $page = "apply";
+require_once __DIR__ . '/helpers.php';
 
 // reset form
 if(isset($_GET['reset'])){
@@ -40,15 +41,6 @@ $job_data = [];
 
 // delete old inputs (if there's any) and then INSERT into MySQL
 unset($_SESSION['flash_error'], $_SESSION['flash_valid']);
-
-/* ----------------------------------------------------------------
-                    Helper Functions
-----------------------------------------------------------------*/
-// helper neutralize html function
-function neutral_html(string $str): string
-{
-    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
-}
 
 /* ----------------------------------------------------------------
                     Database Connection
