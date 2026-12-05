@@ -64,7 +64,8 @@ Description: shows the jobs that match the keyword typed in the nav search box (
     if (!$stmt) {
       echo "<p class='job-message'>Our cat lost the search results. Please try again!</p>";
     } else {
-      $search_term = "%" . $keyword . "%";
+      $clean_keyword = addcslashes($keyword, "%_\\");
+      $search_term = "%" . $clean_keyword . "%";;
       $stmt->bind_param("ss", $search_term, $search_term);
       $stmt->execute();
       $result = $stmt->get_result();
