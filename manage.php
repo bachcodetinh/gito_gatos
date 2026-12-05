@@ -257,23 +257,43 @@ $res = $stmt->get_result();
       <h2>Edit Job Details</h2>
 
 <?php
+  mysqli_report(MYSQLI_REPORT_OFF);
   //Which job to edit: only the 2 known ref codes are allowed
-  $edit_ref = "FED01";
-  if (isset($_GET["job"]) && $_GET["job"] == "UID02") {
-    $edit_ref = "UID02";
+  $edit_ref = "";
+  if (isset($_GET["job"])) {
+    $edit_ref = trim($_GET["job"]);
   }
+
   $focus_edit = false;
   if (isset($_POST["save_job"]) or (isset($_GET["job"]) && empty($_POST))) {
     $focus_edit = true;
   }
 ?>
-      <p class="edit-choose">
-        <a href="manage.php?job=FED01" class="button" <?php if ($focus_edit && $edit_ref == "FED01") echo "autofocus"; ?>>FED01</a>
-        <a href="manage.php?job=UID02" class="button" <?php if ($focus_edit && $edit_ref == "UID02") echo "autofocus"; ?>>UID02</a>
-      </p>
+<p class="edit-choose">
+<?php
+  $first_ref = "";
+  if ($conn) {
+    $ref_list = mysqli_query($conn, "SELECT job_ref FROM jobs ORDER BY job_ref");
+    if ($ref_list) {
+      while ($ref_row = mysqli_fetch_assoc($ref_list)) {
+        $one_ref = $ref_row["job_ref"];
+        if ($first_ref == "") {
+          $first_ref = $one_ref;
+        }
+?>
+    <a href="manage.php?job=<?php echo htmlspecialchars($one_ref); ?>" class="button" <?php if ($focus_edit && $edit_ref == $one_ref) echo "autofocus"; ?>><?php echo htmlspecialchars($one_ref); ?></a>
+<?php
+      }
+    }
+  }
+  //No job in the URL: edit the first job
+  if ($edit_ref == "") {
+    $edit_ref = $first_ref;
+  }
+?>
+</p>
 
 <?php
-  mysqli_report(MYSQLI_REPORT_OFF);
 
   //Get old details of the job
   $old_job= null;
@@ -344,7 +364,7 @@ $res = $stmt->get_result();
     echo "<p class='edit-error'>Sorry, this job could not be found.</p>";
   } else {
 ?>
-      <form method="post" action="manage.php?job=<?php echo htmlspecialchars($edit_ref);?>" class="editj-job-form">
+      <form method="post" action="manage.php?job=<?php echo htmlspecialchars($edit_ref);?>" class="edit-job-form">
         <p class="job-info-input">
           <label>Ref code</label>
           <strong><em><?php echo htmlspecialchars($edit_ref); ?></em></strong>
