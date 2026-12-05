@@ -1,5 +1,20 @@
 <?php
-/* ----------------------------------------------------------------
+/* 
+filename: helper_function.php
+author: le ba cao minh
+
+created: December 6, 2026
+last modified: December 6, 2026
+description: php helper function file for the whole project
+
+AI acknowledgement: Cao Minh use Claude and Gemini for:
+                    - cross checking requirements with project descriptions.
+                    - debugging
+                    - program task planning
+                    - technical solution search
+                    - syntax and technical explain
+
+----------------------------------------------------------------
                     Helper Functions
 ----------------------------------------------------------------*/
 // Input cleaning functions
