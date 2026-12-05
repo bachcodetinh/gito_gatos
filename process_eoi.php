@@ -20,7 +20,7 @@ AI acknowledgement: Cao Minh use Claude and Gemini for:
 ----------------------------------------------------------------*/
 session_start();
 $page = "confirm";
-require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/helper_function.php';
 // Block direct URL or Get method
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: apply.php#form_sec");

@@ -2,6 +2,7 @@
 session_start();
 if (!isset($_SESSION['user'])) { header("Location: login.php"); exit(); }
 require_once("settings.php");
+require_once __DIR__ . '/helper_function.php';
 $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
 
 if (isset($_POST['del']) && !empty($_POST['dref'])) {
@@ -401,7 +402,79 @@ $res = $stmt->get_result();
 </section>
 <!--END EDIT JOB DETAILS-->
 <div class="yel_bar_section"></div>
-    
+<section id="edit-skills">
+    <h2>Edit Skill List</h2>
+
+<?php
+$skills = [];
+
+if ($conn) {
+    $sql_skills = "
+        SELECT j.job_ref, j.title, s.skill_id, s.skill_name
+        FROM jobs j
+        LEFT JOIN job_skills s ON j.job_ref = s.job_ref
+        ORDER BY j.job_ref ASC, s.skill_id ASC
+    ";
+
+    $res_skills = mysqli_query($conn, $sql_skills);
+    if ($res_skills) {
+        while ($row = mysqli_fetch_assoc($res_skills)) {
+            $ref = $row['job_ref'];
+
+            if (!isset($skills[$ref])) {
+                $skills[$ref] = [
+                    'title' => $row['title'],
+                    'skills'=> []
+                ];
+            }
+
+            if ($row['skill_id'] != null) {
+                $skills[$ref]['skills'][] = [
+                    'id' => (int)$row['skill_id'],
+                    'name' => $row['skill_name']
+                ];
+            }
+        }
+    }
+}    
+?>
+
+<?php foreach($skills as $job_ref => $job_info): ?>
+    <form method="post" action="manage.php#edit-skills">
+        <input type="hidden" name="target_job_ref" value="<?= neutral_html($job_ref)?>">
+        <h3><?= neutral_html($job_info['title']) ?>(<?= neutral_html($job_ref) ?>)</h3>
+
+        <?php foreach ($job_info['skills'] as $s): ?>
+            <div class="skill-row">
+                <span><?= neutral_html($s['id']) ?></span>
+                <input type="text"
+                        id="skill_<?= neutral_html($s['id']) ?>"
+                        name="skill[<?= neutral_html($s['id']) ?>]"
+                        aria-label="Skill name for ID <?= neutral_html($s['id']) ?>"
+                        value="<?= neutral_html($s['name']) ?>">
+                <button type="submit"
+                        name="mark_delete"
+                        value="<?= neutral_html($s['id']) ?>">
+                    Delete Skill    
+                </button>
+            </div>
+        <?php endforeach; ?>
+
+        <div class="skill-row">
+            <span>+</span>
+            <input type="text" name="new_skill" placeholder="Add a new skill" aria-label="Add a new skill">
+        </div>
+
+        <div class="skill-action">
+            <button type="submit" name="save_all_skills">
+                SAVE ALL SKILLS
+            </button>
+            <span class="unsaved_msg">You haven't save your changes.</span>
+            <a href="manage.php#edit-skills">Cancel</a>
+        </div>
+    </form>
+<?php endforeach; ?>
+</section>
     <?php include"common_html/footer.inc"; ?>
 </body>
 </html>
