@@ -21,7 +21,7 @@ AI acknowledgement: Cao Minh use Claude and Gemini for:
 session_start();
 // page tag
 $page = "apply";
-require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/helper_function.php';
 
 // reset form
 if(isset($_GET['reset'])){
