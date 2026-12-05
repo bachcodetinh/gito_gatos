@@ -256,20 +256,24 @@ $res = $stmt->get_result();
     <section class="edit-job-section" id="edit-job">
       <h2>Edit Job Details</h2>
 
-      <!-- Choose which job to edit -->
-      <p class="edit-choose">
-        <a href="manage.php?job=FED01" class="button">FED01</a>
-        <a href="manage.php?job=UID02" class="button">UID02</a>
-      </p>
-
 <?php
-  mysqli_report(MYSQLI_REPORT_OFF);
-
   //Which job to edit: only the 2 known ref codes are allowed
   $edit_ref = "FED01";
   if (isset($_GET["job"]) && $_GET["job"] == "UID02") {
     $edit_ref = "UID02";
   }
+  $focus_edit = false;
+  if (isset($_POST["save_job"]) or (isset($_GET["job"]) && empty($_POST))) {
+    $focus_edit = true;
+  }
+?>
+      <p class="edit-choose">
+        <a href="manage.php?job=FED01" class="button" <?php if ($focus_edit && $edit_ref == "FED01") echo "autofocus"; ?>>FED01</a>
+        <a href="manage.php?job=UID02" class="button" <?php if ($focus_edit && $edit_ref == "UID02") echo "autofocus"; ?>>UID02</a>
+      </p>
+
+<?php
+  mysqli_report(MYSQLI_REPORT_OFF);
 
   //Get old details of the job
   $old_job= null;
