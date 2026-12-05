@@ -4,20 +4,42 @@
     $conn = @mysqli_connect($host, $user, $pwd, $sql_db);
     $page = "about";
 
+    $members = [];
     $contributions = [];
     $db_error = "";
+
+    $photos = [
+        '106913256' => 'Media/About/1920_1280_pics/Ngan-profile-pic.jpg',
+        '106913104' => 'Media/About/1920_1280_pics/DSC_1714_1.jpg',
+        '106913544' => 'Media/About/1920_1280_pics/DSC01519-3.jpg'
+    ];
 
 if (!$conn) {
     $db_error = "Meow! Our cat chewed through the database cable. Try again later!";
 } else {
+    $mem_sql = "SELECT m.*,
+                       GROUP_CONCAT(DISTINCT mr.role_name ORDER BY mr.id SEPARATOR ', ') AS roles,
+                       GROUP_CONCAT(DISTINCT ms.section_name ORDER BY ms.id SEPARATOR ', ') AS sections
+                FROM members m
+                LEFT JOIN member_roles mr ON m.student_id = mr.student_id
+                LEFT JOIN member_sections ms ON m.student_id = ms.student_id
+                GROUP BY m.student_id
+                ORDER BY FIELD(m.student_id, '106913256', '106913104', '106913544')";
+    $mem_res = mysqli_query($conn, $mem_sql);
+
+    if (!$mem_res) {
+        $db_error = "A cat walked across the keyboard and broke the query. Debugging meow...";
+    } else {
+        while ($row = mysqli_fetch_assoc($mem_res)) {
+            $members[] = $row;
+        }
+        mysqli_free_result($mem_res);
+    }
+
     $sql = "SELECT student_id, project_part, project_contributions FROM contributions ORDER BY project_part ASC";
     $result = mysqli_query($conn, $sql);
 
-    if (!$result) {
-        $db_error = "A cat walked across the keyboard and broke the query. Debugging meow...";
-    } elseif (mysqli_num_rows($result) == 0) {
-        $db_error = "No purr-ject contributions found yet.";
-    } else {
+    if ($result) {
         while ($row = mysqli_fetch_assoc($result)) {
             $contributions[$row['student_id']][] = $row;
         }
@@ -143,147 +165,52 @@ AI acknowledgement: Dang Duong use Gemini (Google, October 2026) for brain storm
     <!-- ----------  Members Section  ---------- -->
     <main>
         <div class="team-profiles-container">
-        
-            <!-- ----------  About Ngân  ---------- -->
-            <div class="profile-card image-left">
-                <h2 class="member-name underline-title">Bùi Thuỵ Yến Ngân</h2>
-                <div class="card-body">
-                    <div class="member-info">
-                        <h3>Contribution</h3>
+            <?php if ($db_error) { ?>
+                <p><?= htmlspecialchars($db_error) ?></p>
+            <?php } else { foreach ($members as $i => $m) {
+                $sid = $m['student_id'];
+                $email = $sid . '@student.swin.edu.au';
+                $card_cls = ($i % 2 === 0) ? "profile-card image-left" : "profile-card";
+            ?>
+                <div class="<?= $card_cls ?>">
+                    <h2 class="member-name underline-title"><?= htmlspecialchars($m['member_name']) ?></h2>
+                    <div class="card-body">
+                        <div class="member-info">
+                            <h3>Contribution</h3>
                             <dl>
                                 <dt>Roles</dt>
-                                <dd>Project Manager (Scrum Master), Developer, UI/UX co-designer</dd>
+                                <dd><?= htmlspecialchars($m['roles'] ?? '') ?></dd>
                                 <dt>Sections</dt>
-                                <dd>jobs.html, style.css</dd>
-                                <?php
-                                    if ($db_error) {
-                                        echo "<dt>Project contributions</dt>";
-                                        echo "<dd>" . htmlspecialchars($db_error) . "</dd>";
-                                    } else {
-                                        foreach ($contributions['106913256'] ?? [] as $item) {
-                                            echo "<dt>Project part " . htmlspecialchars($item['project_part']) . "</dt>";
-                                            echo "<dd>" . htmlspecialchars($item['project_contributions']) . "</dd>";
-                                        }
-                                    }
-                                ?>
+                                <dd><?= htmlspecialchars($m['sections'] ?? '') ?></dd>
+                                <?php foreach ($contributions[$sid] ?? [] as $item) { ?>
+                                    <dt>Project part <?= htmlspecialchars($item['project_part']) ?></dt>
+                                    <dd><?= htmlspecialchars($item['project_contributions']) ?></dd>
+                                <?php } ?>
                             </dl>
-                        <h3>Personal Information</h3>
-                        <dl>
-                            <dt>Full name</dt>
-                            <dd>Bùi Thuỵ Yến Ngân</dd>
-                            <dt>Nick name</dt>
-                            <dd>Bo</dd>
-                            <dt>Student ID</dt>
-                            <dd class="swin-id">106913256</dd>
-                            <dt>Email Swinburne</dt>
-                            <dd class="swin-email">
-                                &laquo;<a href="mailto:106913256@student.swin.edu.au">106913256@student.swin.edu.au</a>&raquo;
-                            </dd>
-                            <dt>Quote (Vi)</dt>
-                            <dd lang="vi">&quot;Nếu phương án A không thành công, bảng chữ cái vẫn còn 25 chữ cái nữa.&quot;</dd>
-                            <dt>Quote (En)</dt>
-                            <dd>If plan A doesn't work, the alphabet has 25 more letters.</dd>
-                        </dl>
-                    </div>
-                    <div class="member-photo-box">
-                        <img src="Media/About/1920_1280_pics/Ngan-profile-pic.jpg" alt="Bùi Thuỵ Yến Ngân">
-                    </div>
-                </div>
-            </div>
-
-            <!-- ----------  About Dương  ---------- -->
-            <div class="profile-card">
-                <h2 class="member-name underline-title">Nguyễn Hoàng Đăng Dương</h2>
-                <div class="card-body">
-                    <div class="member-info">
-                        <h3>Contribution</h3>
-                        <dl>
-                            <dt>Roles</dt>
-                            <dd>Developer</dd>
-                            <dt>Sections</dt>
-                            <dd>index.html, about.html, style.css</dd>
-                            <?php
-                                if ($db_error) {
-                                    echo "<dt>Project contributions</dt>";
-                                    echo "<dd>" . htmlspecialchars($db_error) . "</dd>";
-                                } else {
-                                    foreach ($contributions['106913104'] ?? [] as $item) {
-                                        echo "<dt>Project part " . htmlspecialchars($item['project_part']) . "</dt>";
-                                        echo "<dd>" . htmlspecialchars($item['project_contributions']) . "</dd>";
-                                    }
-                                }
-                            ?>
-                        </dl>
-                        <h3>Personal Information</h3>
-                        <dl>
-                            <dt>Full name</dt>
-                            <dd>Nguyễn Hoàng Đăng Dương</dd>
-                            <dt>Nick name</dt>
-                            <dd>Microwave</dd>
-                            <dt>Student ID</dt>
-                            <dd class="swin-id">106913104</dd>
-                            <dt>Email Swinburne</dt>
-                            <dd class="swin-email">
-                                &laquo;<a href="mailto:106913104@student.swin.edu.au">106913104@student.swin.edu.au</a>&raquo;
-                            </dd>
-                            <dt>Quote (Vi)</dt>
-                            <dd lang="vi">&quot;Tới đâu thì tới.&quot;</dd>
-                            <dt>Quote (En)</dt>
-                            <dd>Whatever happens, happens.</dd>
-                        </dl>
-                    </div>
-                    <div class="member-photo-box">
-                        <img src="Media/About/1920_1280_pics/DSC_1714_1.jpg" alt="Nguyễn Hoàng Đăng Dương">
+                            <h3>Personal Information</h3>
+                            <dl>
+                                <dt>Full name</dt>
+                                <dd><?= htmlspecialchars($m['member_name']) ?></dd>
+                                <dt>Nick name</dt>
+                                <dd><?= htmlspecialchars($m['nick_name']) ?></dd>
+                                <dt>Student ID</dt>
+                                <dd class="swin-id"><?= htmlspecialchars($sid) ?></dd>
+                                <dt>Email Swinburne</dt>
+                                <dd class="swin-email">
+                                    &laquo;<a href="mailto:<?= htmlspecialchars($email) ?>"><?= htmlspecialchars($email) ?></a>&raquo;
+                                </dd>
+                                <dt>Quote (Vi)</dt>
+                                <dd lang="vi">&quot;<?= htmlspecialchars($m['quote_vi']) ?>&quot;</dd>
+                                <dt>Quote (En)</dt>
+                                <dd><?= htmlspecialchars($m['quote_en']) ?></dd>
+                            </dl>
+                        </div>
+                        <div class="member-photo-box">
+                            <img src="<?= htmlspecialchars($photos[$sid] ?? '') ?>" alt="<?= htmlspecialchars($m['member_name']) ?>">
+                        </div>
                     </div>
                 </div>
-            </div>
-
-            <!-- ----------  About Minh  ---------- -->
-            <div class="profile-card image-left">
-                <h2 class="member-name underline-title">Lê Bá Cao Minh</h2>
-                <div class="card-body">
-                    <div class="member-info">
-                        <h3>Contribution</h3>
-                        <dl>
-                            <dt>Roles</dt>
-                            <dd>Tech Lead (Git Master), Developer, UI/UX co-designer</dd>
-                            <dt>Sections</dt>
-                            <dd>apply.html, style.css</dd>
-                            <?php
-                                if ($db_error) {
-                                    echo "<dt>Project contributions</dt>";
-                                    echo "<dd>" . htmlspecialchars($db_error) . "</dd>";
-                                } else {
-                                    foreach ($contributions['106913544'] ?? [] as $item) {
-                                        echo "<dt>Project part " . htmlspecialchars($item['project_part']) . "</dt>";
-                                        echo "<dd>" . htmlspecialchars($item['project_contributions']) . "</dd>";
-                                    }
-                                }
-                            ?>
-                        </dl>
-                        <h3>Personal Information</h3>
-                        <dl>
-                            <dt>Full name</dt>
-                            <dd>Lê Bá Cao Minh</dd>
-                            <dt>Nick name</dt>
-                            <dd>Mon Lê</dd>
-                            <dt>Student ID</dt>
-                            <dd class="swin-id">106913544</dd>
-                            <dt>Email Swinburne</dt>
-                            <dd class="swin-email">
-                                &laquo;<a href="mailto:106913544@student.swin.edu.au">106913544@student.swin.edu.au</a>&raquo;
-                            </dd>
-                            <dt>Quote (Vi)</dt>
-                            <dd lang="vi">&quot;Đi Dookki gọi một phần mì tương tư về em.&quot;</dd>
-                            <dt>Quote (En)</dt>
-                            <dd>I went to Dookki for noodles and came home feeling a little ramen-tic about you.</dd>
-                        </dl>
-                    </div>
-                    <div class="member-photo-box">
-                        <img src="Media/About/1920_1280_pics/DSC01519-3.jpg" alt="Lê Bá Cao Minh">
-                    </div>
-                </div>
-            </div>
+            <?php } } ?>
         </div>
 
         <div class="yel_bar_section"></div>
@@ -299,19 +226,16 @@ AI acknowledgement: Dang Duong use Gemini (Google, October 2026) for brain storm
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td><strong>Yến Ngân</strong></td>
-                        <td>If you want to find a cat can play Aram Mayhem (LoL) with you, call me.</td>
-
-                    </tr>
-                    <tr>
-                        <td><strong>Đăng Dương</strong></td>
-                        <td>i 100%'ed Armored Core 6: Fires of Rubicon</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Cao Minh</strong></td>
-                        <td>I like older woman.</td>
-                    </tr>
+                    <?php if ($db_error) { ?>
+                        <tr>
+                            <td colspan="2"><?= htmlspecialchars($db_error) ?></td>
+                        </tr>
+                    <?php } else { foreach ($members as $m) { ?>
+                        <tr>
+                            <td><strong><?= htmlspecialchars($m['short_name']) ?></strong></td>
+                            <td><?= htmlspecialchars($m['fun_fact']) ?></td>
+                        </tr>
+                    <?php } } ?>
                 </tbody>
             </table>
         </div>
@@ -322,7 +246,7 @@ AI acknowledgement: Dang Duong use Gemini (Google, October 2026) for brain storm
         <!-- 
         Acknowledgement of Country was generated using AI and revised by Cao Minh
         Overleaf was used to generate html codes
-        https://www.overleaf.com/
+        https://overleaf.com
         -->
         <article class="latex-content">
             <h2 class="member-name underline-title">Acknowledgement of Country</h2>
@@ -377,10 +301,10 @@ AI acknowledgement: Dang Duong use Gemini (Google, October 2026) for brain storm
 
     <!-- ----------End Button Content---------- -->
 
-    <div id="end_button">
-        <a class="norm_text cyan button" href="./jobs.html">Return to Jobs</a>
+        <div id="end_button">
+        <a class="norm_text cyan button" href="./jobs.php">Return to Jobs</a>
         <a class="norm_text cyan button" href="#top">Back to Top</a>
-        <a class="norm_text cyan button" href="./index.html">About Meowdia</a>
+        <a class="norm_text cyan button" href="./index.php">About Meowdia</a>
     </div>
 
     <!-- ----------Footer Content---------- -->
