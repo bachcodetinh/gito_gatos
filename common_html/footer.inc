@@ -3,7 +3,7 @@
 <footer class="meowdia_footer">
         <div class="footer_main">
             <div class="footer_logo">
-                <img src="Media/Footer/logo-text.svg" alt="Meowdia with logo as the M">
+                <img src="Media/Footer/logo-text.svg" alt="Meowdia agency logo with stylized cat-ear M">
             </div>
             <div class="footer_right">
                 <div class="footer_columns">
@@ -14,10 +14,10 @@
                     </div>
                     <div class="footer_column see_more_col">
                         <h3>See more</h3>
-                        <a href="https://github.com/bachcodetinh/gito_gatos" target="_blank">GitHub Repository</a>
-                        <a href="https://btyenngan6608.atlassian.net/browse/COS26P1" target="_blank">Jira Scrum
+                        <a href="https://github.com" target="_blank">GitHub Repository</a>
+                        <a href="https://atlassian.net" target="_blank">Jira Scrum
                             Board</a>
-                        <a href="https://www.figma.com/design/tgypKCZj9eWjr5lhzS2puq/Gito_Gatos-Meowdia-Web-Page?m=auto&t=MYzFcJfbGJHMmjrl-6"
+                        <a href="https://figma.com"
                             target="_blank">Figma Design Board</a>
                     </div>
                 </div>
@@ -34,5 +34,5 @@
             </div>
         </div>
     </footer>
-    <img src="Media/Footer/catface.png" alt="footer_cat"
+    <img src="Media/Footer/catface.png" alt="Peeking black cat face illustration at the bottom of the page"
         style="width: 80%; height: auto; display: block; margin: 0 auto;">
