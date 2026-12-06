@@ -9,10 +9,10 @@
   }
 ?>
 <!--
-Filename: jobs.html
+Filename: jobs.php
 Author: Yen Ngan Bui
 Created: October 8, 2026
-Last modified: November 25, 2026
+Last modified: December 5, 2026
 Description: jobs page, converted from jobs.html to PHP (Project Part 2)
 AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against the assignment requirements.
 -->
