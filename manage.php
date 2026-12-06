@@ -404,8 +404,8 @@ $res = $stmt->get_result();
 
 <div class="yel_bar_section"></div>
 
-<section class="edit-job_section" id="edit_skills">
-    <h2>Edit Skill List</h2>
+<section class="edit-job-section" id="edit-skills">
+    <h2 class="heading cyan">Edit Skill List</h2>
 
 
 <?php
@@ -587,7 +587,7 @@ if ($conn) {
              <?php endforeach; ?>
         <?php endif; ?>
 
-        <h3><?= neutral_html($job_info['title']) ?> (<?= neutral_html($job_ref) ?>)</h3>
+        <h3 class=""><?= neutral_html($job_info['title']) ?> (<?= neutral_html($job_ref) ?>)</h3>
         
         <?php if ($is_active_form): ?>
             <?php foreach ($session_errors as $err): ?>
@@ -611,11 +611,11 @@ if ($conn) {
 
         ?>
             <div class="skill-row">
-                <span><?= neutral_html($s['id']) ?></span>
+                <span class=""><?= neutral_html($s['id']) ?></span>
                 <input type="text"
+                        class=""
                         id="skill_<?= neutral_html($s['id']) ?>"
                         name="skills[<?= neutral_html($s['id']) ?>]"
-                        aria-label="Skill name for ID <?= neutral_html($s['id']) ?>"
                         value="<?= neutral_html($display_val) ?>">
                 <button type="submit"
                         name="mark_delete"
@@ -626,9 +626,11 @@ if ($conn) {
         <?php endforeach; ?>
 
         <div class="skill-row">
-            <span>+</span>
-            <input type="text" name="new_skill" 
-                    placeholder="Add a new skill" aria-label="Add a new skill"
+            <span class="">+</span>
+            <input type="text" 
+                    class="norm_text yellow"
+                    name="new_skill" 
+                    placeholder="Add a new skill"
                     value="<?= neutral_html($is_active_form ? $sticky_new_skill : '') ?>">
         </div>
 
