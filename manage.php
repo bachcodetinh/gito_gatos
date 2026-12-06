@@ -405,7 +405,32 @@ $res = $stmt->get_result();
 <section id="edit-skills">
     <h2>Edit Skill List</h2>
 
+
 <?php
+    $active_job_ref = '';
+    $pending_deletes = [];
+    $sticky_skills = [];
+    $sticky_new_skill = '';
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['mark_delete'])) {
+        $active_job_ref = clean_string('target_job_ref' ?? '');
+
+        if (isset($_POST['deleted_ids']) && is_array($_POST['deleted_ids'])) {
+            $pending_deletes = array_map('intval', $_POST['deleted_ids']);
+        }
+
+        $clicked_id = (int)$_POST['mark_delete'];
+        if ($clicked_id > 0) {
+            $pending_deletes[] = $clicked_id;
+            $pending_deletes = array_unique($pending_deletes);
+        }
+
+        if (isset($_POST['skills']) && is_array($_POST['skills'])) {
+            $sticky_skills = $_POST['skills'];
+        }
+        $sticky_new_skill = clean_string('new_skill');
+    }
+
 $skills = [];
 
 if ($conn) {
@@ -439,19 +464,39 @@ if ($conn) {
 }    
 ?>
 
-<?php foreach($skills as $job_ref => $job_info): ?>
+<?php foreach($skills as $job_ref => $job_info): 
+    $is_active_form = ($job_ref === $active_job_ref);    
+?>
     <form method="post" action="manage.php#edit-skills">
         <input type="hidden" name="target_job_ref" value="<?= neutral_html($job_ref)?>">
+
+        <?php if ($is_active_form): ?>
+            <?php foreach ($pending_deletes as $del_id): ?>
+                <input type="hidden" name="deleted_ids[]" value="<?= neutral_html($del_id) ?>">
+             <?php endforeach; ?>
+        <?php endif; ?>
+
         <h3><?= neutral_html($job_info['title']) ?>(<?= neutral_html($job_ref) ?>)</h3>
 
-        <?php foreach ($job_info['skills'] as $s): ?>
+        <?php foreach ($job_info['skills'] as $s): 
+            $skill_id = $s['id'];
+
+            if ($is_active_form && in_array($skill_id, $pending_deletes, true)) {
+                continue;
+            }
+            
+            $display_val = ($is_active_form && isset($sticky_skills[$skill_id]))
+            ? (string)$sticky_skills[$skill_id]
+            : $s['name'];
+
+        ?>
             <div class="skill-row">
                 <span><?= neutral_html($s['id']) ?></span>
                 <input type="text"
                         id="skill_<?= neutral_html($s['id']) ?>"
-                        name="skill[<?= neutral_html($s['id']) ?>]"
+                        name="skills[<?= neutral_html($s['id']) ?>]"
                         aria-label="Skill name for ID <?= neutral_html($s['id']) ?>"
-                        value="<?= neutral_html($s['name']) ?>">
+                        value="<?= neutral_html($display_val) ?>">
                 <button type="submit"
                         name="mark_delete"
                         value="<?= neutral_html($s['id']) ?>">
@@ -462,14 +507,16 @@ if ($conn) {
 
         <div class="skill-row">
             <span>+</span>
-            <input type="text" name="new_skill" placeholder="Add a new skill" aria-label="Add a new skill">
+            <input type="text" name="new_skill" 
+                    placeholder="Add a new skill" aria-label="Add a new skill"
+                    value="<?= neutral_html($is_active_form ? $sticky_new_skill : '') ?>">
         </div>
 
         <div class="skill-action">
             <button type="submit" name="save_all_skills">
                 SAVE ALL SKILLS
             </button>
-            <span class="unsaved_msg">You haven't save your changes.</span>
+            <span class="unsaved-msg">You haven't save your changes.</span>
             <a href="manage.php#edit-skills">Cancel</a>
         </div>
     </form>
