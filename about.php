@@ -54,8 +54,8 @@ filename: about.html
 author: Nguyen Hoang Dang Duong
 
 created: October 8, 2026
-last modified: October 29, 2026
-description: html file for about page
+last modified: December 6, 2026
+description: php file for about page
 
 AI acknowledgement: Dang Duong use Gemini (Google, October 2026) for brain storming codes and fixing minor problems
                     All AI-generated code was for referencing and reviewed before adapted
@@ -126,6 +126,7 @@ AI acknowledgement: Dang Duong use Gemini (Google, October 2026) for brain storm
         }
 
         a {
+            position: relative;
             z-index: 9999;
         }
     </style>
@@ -294,7 +295,12 @@ AI acknowledgement: Dang Duong use Gemini (Google, October 2026) for brain storm
             <p><em>Bảo tàng Dân tộc học Việt Nam [Vietnam Museum of Ethnology].</em>  (2021).<br>
             <a href="https://www.vme.org.vn/" target="_blank">https://vme.org.vn</a></p>
 
-            <img class="aoc-photo" src="./Media/About/10-facts-about-khmer-new-year-celebration-1690159571-1024x703.jpg" alt="Photo about Khmer people">
+            <figure class="aoc-figure">
+                <img class="aoc-photo" src="./Media/About/10-facts-about-khmer-new-year-celebration-1690159571-1024x703.jpg" alt="Khmer community members celebrating Chol Chnam Thmay (Khmer New Year) in traditional attire">
+                <figcaption class="aoc-caption">
+                    Image source: <em>10 Facts About Khmer New Year Celebration</em>, <a href="https://vietnamnet.vn" target="_blank">VietNamNet</a> (Used for educational purposes).
+                </figcaption>
+            </figure>
         </article>
 
     </main>

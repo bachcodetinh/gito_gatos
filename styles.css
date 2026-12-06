@@ -1,3 +1,11 @@
+/*
+filename: styles.css
+author: Gito_gatos (Nguyen Hoang Dang Duong, Bui Thuy Yen Ngan, Le Ba Cao Minh)
+created: October 8, 2026
+last modified: December 6, 2026
+description: Global stylesheet defining custom fonts, root CSS variables, navigation bar, buttons, and footer layout
+*/
+
 /* Custom fonts used for web */
 @font-face {
     font-family: 'iCiel Pony';
@@ -345,7 +353,7 @@ summary {
 }
 
 
-#sesarch-box::placeholder {
+#search-box::placeholder {
     font-family: var(--nokio-font);
     font-size: var(--body-font-size);
 }

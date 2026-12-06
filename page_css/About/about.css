@@ -1,3 +1,11 @@
+/*
+filename: about.css
+author: Nguyen Hoang Dang Duong
+created: October 8, 2026
+last modified: December 6, 2026
+description: Stylesheet for the About Us page layout, member cards, fun fact table, and Acknowledgement of Country section
+*/
+
 * {
     margin: 0;
     padding: 0;
@@ -80,17 +88,23 @@ header {
     min-width: 40rem;
     max-width: 57rem;
     margin: 0;
+    padding: 0;
+    border-radius: var(--default-border-radius);
+    border: var(--cyan-border);
+    overflow: hidden;
+    text-align: center;
 }
 
 .main-group-photo img {
     width: 100%;
     height: auto;
-    border-radius: var(--default-border-radius);
-    border: var(--cyan-border);
+    border-radius: 0;
+    display: block;
 }
 
 .main-group-photo figcaption {
     font-size: var(--body-font-size);
+    padding: 10px 16px;
 }
 
 /* ----------  Body section  ---------- */
@@ -300,6 +314,22 @@ tbody td:hover {
     display: block;
     margin: 0 auto;
     margin-top: 2em;
+}
+
+.aoc-figure {
+    margin: 2em auto 0;
+    text-align: center;
+}
+
+.aoc-figure .aoc-photo {
+    margin-top: 0;
+}
+
+.aoc-caption {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--main-color);
 }
 
 /* ----------  Responsive Layout  ---------- */

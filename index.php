@@ -5,8 +5,8 @@ filename: index.html
 author: Nguyen Hoang Dang Duong
 
 created: October 8, 2026
-last modified: October 29, 2026
-description: html file for index page
+last modified: December 6, 2026
+description: php file for index page
 
 AI acknowledgement: Dang Duong use Gemini (Google, October 2026) for brain storming codes and fixing minor problems
                     All AI-generated code was for referencing and reviewed before adapted
@@ -48,11 +48,6 @@ AI acknowledgement: Dang Duong use Gemini (Google, October 2026) for brain storm
 
         div + img {
             margin: 0;
-        }
-
-        td > img {
-            display: flex;
-            margin: auto;
         }
 
         .main_logo img {
@@ -98,6 +93,7 @@ AI acknowledgement: Dang Duong use Gemini (Google, October 2026) for brain storm
         }
 
         a {
+            position: relative;
             z-index: 9999;
         }
     </style>
@@ -129,82 +125,127 @@ AI acknowledgement: Dang Duong use Gemini (Google, October 2026) for brain storm
     <main>
 
         <!-- ----------  About Meowdia (Who We Are) Section  ---------- -->
-        <div class="who_we_are_card">
-        <h2 class="section_title underline_title">Who We Are</h2>
-            <table class="layout_table">
-                <thead>
-                    <tr>
-                        <td>
-                            <img src="Media/Index/clapperboard.png" alt="Clapper board element" style="width: 70%; height: auto;">
-                        </td>
-                        <td colspan="2" class="responsive-cell">
-                            <div class="intro_text">
-                                <div class="main_logo">
-                                    <img src="Media/Index/logo-text.svg" alt="Meowdia with logo as the M">is a creative digital media agency.
-                                </div>
-                                We design responsive, engaging websites, build distinctive brand identities, and produce digital content that connects clients with their audiences.
-                            </div>
-                        </td>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <th scope="col">Our Vision</th>
-                        <th scope="col">Our Mission</th>
-                        <th scope="col">Why Meowdia?</th>
-                    </tr>
-                    <tr>
-                        <td><strong>Bringing Creativity to Life.</strong> To become the leading digital agency where creativity meets front-end development, turning visionary ideas into reality.</td>
-                        <td><strong>Fostering Digital Success</strong> for our clients. Through collaborative teamwork, we build top-notch web products that give our clients an excellent digital presence.</td>
-                        <td><strong>Design and development meet here.</strong> We combine creativity and code without compromising either, and we iterate quickly so every design is ready for launch.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <section class="who_we_are_card">
+            <h2 class="section_title underline_title">Who We Are</h2>
+
+            <div class="about-intro-flex">
+                <div class="intro-media">
+                    <img src="Media/Index/clapperboard.png" alt="Neon cyan and yellow cinema clapperboard illustration representing Meowdia's film and digital production">
+                </div>
+                <div class="intro_text">
+                    <div class="main_logo">
+                        <img src="Media/Index/logo-text.svg" alt="Meowdia agency wordmark logo">is a creative digital media agency.
+                    </div>
+                    We design responsive, engaging websites, build distinctive brand identities, and produce digital content that connects clients with their audiences.
+                </div>
+            </div>
+
+            <div class="pillars-flex">
+                <article class="pillar-item">
+                    <h3>Our Vision</h3>
+                    <p><strong>Bringing Creativity to Life.</strong> To become the leading digital agency where creativity meets front-end development, turning visionary ideas into reality.</p>
+                </article>
+                <article class="pillar-item">
+                    <h3>Our Mission</h3>
+                    <p><strong>Fostering Digital Success</strong> for our clients. Through collaborative teamwork, we build top-notch web products that give our clients an excellent digital presence.</p>
+                </article>
+                <article class="pillar-item">
+                    <h3>Why Meowdia?</h3>
+                    <p><strong>Design and development meet here.</strong> We combine creativity and code without compromising either, and we iterate quickly so every design is ready for launch.</p>
+                </article>
+            </div>
+        </section>
+
+        <div class="yel_bar_section"></div>
+
+        <!-- ----------  Services & Pricing Table Section  ---------- -->
+        <section class="who_we_are_card">
+            <h2 class="section_title underline_title">Services &amp; Packages</h2>
+            <div class="table-responsive">
+                <table class="services_table">
+                    <caption>Comparison of Meowdia digital agency service packages and timelines</caption>
+                    <thead>
+                        <tr>
+                            <th rowspan="2" scope="col">Department</th>
+                            <th rowspan="2" scope="col">Service</th>
+                            <th colspan="2" scope="colgroup">Package Tiers (AUD)</th>
+                        </tr>
+                        <tr>
+                            <th scope="col">Starter</th>
+                            <th scope="col">Full Production</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th rowspan="2" scope="rowgroup">Web &amp; UI</th>
+                            <td>Responsive Website Development</td>
+                            <td>$1,500</td>
+                            <td>$3,500</td>
+                        </tr>
+                        <tr>
+                            <td>UI/UX Design System &amp; Prototyping</td>
+                            <td>$1,200</td>
+                            <td>$2,800</td>
+                        </tr>
+                        <tr>
+                            <th rowspan="2" scope="rowgroup">Media &amp; Motion</th>
+                            <td>3D Product Animation &amp; Motion Ads</td>
+                            <td>$1,000</td>
+                            <td>$2,500</td>
+                        </tr>
+                        <tr>
+                            <td>Brand Identity &amp; Promotional Poster</td>
+                            <td>$800</td>
+                            <td>$1,800</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
         <div class="yel_bar_section"></div>
 
         <!-- ----------  Products Section  ---------- -->
-        <div class="who_we_are_card">
+        <section class="who_we_are_card">
             <h2 class="section_title underline_title">Our Products</h2>
             <div class="product_gallery">
                 <div class="work">
-                    <img src="Media/Index/to_gai.png" alt="Product 1">
+                    <img src="Media/Index/to_gai.jpg" alt="Promotional still from Tổ Gai short film shortlisted at the Vietnam Micro Film festival">
                     <div class="layer">
                         <h3>Tổ Gai short film</h3>
                         <p>Inspiring <strong>Viet Nam Micro Film</strong> shortlist.</p>
                     </div>
                 </div>
                 <div class="work">
-                    <video src="Media/Index/Pepsi-motion-concept.mp4" loop muted controls></video>
+                    <video src="Media/Index/Pepsi-motion-concept.mp4" autoplay loop muted playsinline controls></video>
                     <div class="layer">
                         <h3>Pepsi: Motion concept</h3>
                         <p><strong>3D product animation</strong> with<br>realistic condensation and cinematic lighting, made for digital ads.</p>
                     </div>
                 </div>
                 <div class="work">
-                    <img src="Media/Index/Meowdia_web.png" alt="Product 3">
+                    <img src="Media/Index/Meowdia_web.png" alt="Screenshot of the Meowdia creative digital agency home page interface">
                     <div class="layer">
                         <h3>Meowdia Home Page</h3>
                         <p>Our <strong>Meowdia agency website</strong> developed by us.</p>
                     </div>
                 </div>
                 <div class="work">
-                    <img src="Media/Index/Screenshot(343).png" alt="Product 4">
+                    <img src="Media/Index/Screenshot(343).png" alt="Promotional game poster artwork for Armored Core: For Answer">
                     <div class="layer">
                         <h3>AC4A</h3>
                         <p>Promotional poster for the game<br><strong>Armored Core: 4 Answer.</strong></p>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     </main>
     
     <!-- ----------End Button Content---------- -->
 
     <div id="end_button">
         <a class="norm_text cyan button" href="#top">Back to Top</a>
-        <a class="norm_text cyan button" href="./jobs.html">Explore Careers</a>
+        <a class="norm_text cyan button" href="./jobs.php">Explore Careers</a>
     </div>
 
     <!-- ----------Footer Content---------- -->
