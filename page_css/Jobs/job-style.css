@@ -1,3 +1,11 @@
+/*
+Filename: job-style.css
+Author: Yen Ngan Bui
+Created: October 17, 2026
+Last modified: December 5, 2026
+Description: Styles for jobs.php
+AI acknowledgement: Yen Ngan used Claude and Gemini to check the page against the assignment requirements.
+*/
 /* Smooth scrolling for the "Back to top" link */
 html {
   scroll-behavior: smooth;
