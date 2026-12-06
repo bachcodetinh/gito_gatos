@@ -109,7 +109,7 @@ gito_gatos/
 | :--- | :--- | :--- | :--- |
 | `Lê Bá Cao Minh`<br>`(Mon Le)` | `SWC00082`<br>`106913544` | Tech Lead <br> UI/UX <br> Developer| `apply.php`, `process_eoi.php`, 3NF Database Schema (`eoi`, `eoi_skills`, `job_skills`), Dynamic Skill Management (`manage.php`), UI/UX & Media Assets |
 | `Bùi Thụy Yến Ngân (Bo Bui)` | `SWC00062`<br>`106913256` | Project Manager & UI/UX | `jobs.php`, `search.php`, `settings.php`, Database Schema (`jobs`, `job_requirements`, `job_responsibilities`), Job Editing (`manage.php`), UI/UX & Media Assets |
-| `Nguyễn Hoàng Đăng Dương` | `[ID]` | Developer | `index.php`, `about.php`, `login.php` (Authentication), Database Schema (`members`, `contributions`), EOI Management (`manage.php`), Modular Templates (`common_html/`) |
+| `Nguyễn Hoàng Đăng Dương` | `SWC00050` | Developer | `index.php`, `about.php`, `login.php` (Authentication), Database Schema (`members`, `member_roles`, `member_sections`, `contributions`), EOI Management (`manage.php`) |
 
 ### Acknowledgements & Credits
 
