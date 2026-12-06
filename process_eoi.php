@@ -131,9 +131,7 @@ if ($filled['dob'] === '') {
         $error[] = 'Your birth date is in the future.';
     } elseif ($age < $min_age) {
         $error[] = 'You are too young for this position.';
-    } elseif ($age > $max_age) {
-        $error[] = 'You are too old for this position.';
-    }
+    } 
 }
 
 // gender
