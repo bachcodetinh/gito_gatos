@@ -46,6 +46,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 ?>
+<!-- 
+
+filename: login.php
+authors: Nguyen Hoang Dang Duong
+
+created: November 21, 2026
+last modified: December 6, 2026
+description: Admin login page handling secure session authentication (Duong) and login interface layout (Ngan)
+
+AI acknowledgement: Dang Duong used Gemini (Google, October - December 2026) for brainstorming code and improving authentication security.
+                    All AI-generated code was referenced and reviewed before being adapted.
+
+-->
 
 <!DOCTYPE html>
 <html lang="en">
