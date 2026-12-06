@@ -1,3 +1,19 @@
+/* 
+filename: apply_var_style.css
+author: le ba cao minh
+
+created: October 2, 2026
+last modified: October 26, 2026
+description: style sheet for apply.php
+
+AI acknowledgement: Cao Minh use Claude and Gemini for:
+                    - cross checking requirements with project descriptions.
+                    - debugging
+                    - program task planning
+                    - technical solution search
+                    - syntax and technical explain
+*/
+
 /* This section determines the layout of the web */
 * {
     margin: 0px;

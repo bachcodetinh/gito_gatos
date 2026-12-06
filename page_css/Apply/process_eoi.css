@@ -1,3 +1,20 @@
+/* 
+filename: process_eoi.css
+author: le ba cao minh
+
+created: December 3, 2026
+last modified: December 3, 2026
+description: style sheet for process_eoi.php
+
+AI acknowledgement: Cao Minh use Claude and Gemini for:
+                    - cross checking requirements with project descriptions.
+                    - debugging
+                    - program task planning
+                    - technical solution search
+                    - syntax and technical explain
+*/
+
+
 section {
   display: flex;
   flex-flow: column nowrap;
