@@ -17,7 +17,7 @@
                         <a href="https://github.com/bachcodetinh/gito_gatos" target="_blank">GitHub Repository</a>
                         <a href="https://btyenngan6608.atlassian.net/browse/COS26P1" target="_blank">Jira Scrum
                             Board</a>
-                        <a href="https://www.figma.com/design/tgypKCZj9eWjr5lhzS2puq/Gito_Gatos-Meowdia-Web-Page?m=auto&t=MYzFcJfbGJHMmjrl-6"
+                        <a href="https://www.figma.com/design/tgypKCZj9eWjr5lhzS2puq/Gito_Gatos-Meowdia-Web-Page?m=auto&t=MYzFcJfbGJHMmjrl-6" target="_blank">Figma Design Board</a>
                     </div>
                 </div>
 
