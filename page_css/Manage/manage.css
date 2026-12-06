@@ -339,3 +339,144 @@ details[open] .skill-select-bar span::after {
 .edit-job-section .save-button:hover {
   background-color: var(--secondary-color);
 }
+
+/* ----------------------------------------------------------------
+                    Edit skill list
+---------------------------------------------------------------- */
+#edit-skills {
+  margin-bottom: 10em;
+}
+
+
+#edit-skills form {
+  margin-bottom: 64px;
+  text-align: left;
+}
+
+#edit-skills form:last-of-type {
+  margin-bottom: 0;
+}
+
+#edit-skills h3 {
+  margin: 0 0 1.5rem;
+  font-family: var(--iciel-font);
+  font-size: var(--subheading-font-size);
+  letter-spacing: var(--iciel-letter-spacing);
+  color: var(--main-color);
+  font-weight: normal;
+}
+
+#edit-skills .edit-saved,
+#edit-skills .edit-error {
+  margin: 0 0 1.2rem;
+  text-align: left;
+  color: var(--secondary-color);
+}
+
+#edit-skills .edit-error {
+  color: #ff6b6b;
+}
+
+#edit-skills .skill-row {
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+  margin-bottom: 1em;
+}
+
+#edit-skills .skill-row span {
+  width: 5em;
+  flex-shrink: 0;
+  text-align: right;
+  color: var(--main-color);
+  font-family: var(--nokio-font);
+  font-size: var(--body-font-size);
+}
+
+#edit-skills .skill-row input[type="text"] {
+  flex: 1;
+  max-width: 640px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 22px;
+  background-color: transparent;
+  border: var(--cyan-border);
+  border-radius: 999px;
+  color: var(--secondary-color);
+  font-family: var(--nokio-font);
+  font-size: var(--body-font-size);
+}
+
+#edit-skills .skill-row input[type="text"]::placeholder {
+  color: var(--secondary-color);
+  opacity: 0.7;
+}
+
+#edit-skills .skill-row input[type="text"]:focus {
+  border: var(--yellow-border);
+  outline: none;
+}
+
+#edit-skills button[name="mark_delete"] {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  padding: 6px 8px;
+  color: var(--secondary-color);
+  font-family: var(--nokio-font);
+  font-size: var(--body-font-size);
+  cursor: pointer;
+}
+
+#edit-skills button[name="mark_delete"]:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+#edit-skills .skill-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 26px;
+}
+
+#edit-skills button[name="save_all_skills"] {
+  padding: 0.75em 1.5em;
+  background-color: transparent;
+  border: var(--cyan-border);
+  border-radius: 5rem;
+  color: var(--secondary-color);
+  font-family: var(--nokio-font);
+  font-size: var(--body-font-size);
+  cursor: pointer;
+}
+
+#edit-skills button[name="save_all_skills"]:hover {
+  border: var(--yellow-border);
+  background-color: var(--secondary-color);
+  color: var(--background-color);
+}
+
+#edit-skills .unsaved-msg {
+  display: inline;
+  color: var(--main-color);
+  font-family: var(--nokio-font);
+  font-size: var(--body-font-size);
+  font-weight: normal;
+}
+
+#edit-skills .skill-action a {
+  color: var(--secondary-color);
+  text-decoration: underline;
+}
+
+#edit-skills .skill-action a:hover {
+  color: var(--main-color);
+}
+
+@media (max-width: 600px) {
+  #edit-skills .skill-row span {
+    width: 32px;
+  }
+}
