@@ -1,3 +1,11 @@
+/*
+filename: manage.css
+authors: Nguyen Hoang Dang Duong, Bui Thuy Yen Ngan, Le Ba Cao Minh
+created: December 3, 2026
+last modified: December 6, 2026
+description: Stylesheet for the management page covering EOI filtering/sorting layout (Duong), Edit Job Details section (Ngan), and Edit Skill List section (Minh)
+*/
+
 .manage-wrap {
     display: flex;
     gap: 16px;

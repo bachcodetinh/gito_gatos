@@ -71,6 +71,19 @@ if ($params) {
 $stmt->execute();
 $res = $stmt->get_result();
 ?>
+<!-- 
+
+filename: manage.php
+authors: Nguyen Hoang Dang Duong, Bui Thuy Yen Ngan, Le Ba Cao Minh
+
+created: December 3, 2026
+last modified: December 6, 2026
+description: Management portal for filtering, sorting, updating, and deleting EOIs (Duong), editing job details (Ngan), and managing job skills (Minh)
+
+AI acknowledgement: Dang Duong used Gemini (Google, October - December 2026) for brainstorming code and fixing minor layout and security issues.
+                    All AI-generated code was referenced and reviewed before being adapted.
+
+-->
 
 <!DOCTYPE html>
 <html lang="en">
