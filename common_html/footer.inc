@@ -14,11 +14,10 @@
                     </div>
                     <div class="footer_column see_more_col">
                         <h3>See more</h3>
-                        <a href="https://github.com" target="_blank">GitHub Repository</a>
-                        <a href="https://atlassian.net" target="_blank">Jira Scrum
+                        <a href="https://github.com/bachcodetinh/gito_gatos" target="_blank">GitHub Repository</a>
+                        <a href="https://btyenngan6608.atlassian.net/browse/COS26P1" target="_blank">Jira Scrum
                             Board</a>
-                        <a href="https://figma.com"
-                            target="_blank">Figma Design Board</a>
+                        <a href="https://www.figma.com/design/tgypKCZj9eWjr5lhzS2puq/Gito_Gatos-Meowdia-Web-Page?m=auto&t=MYzFcJfbGJHMmjrl-6"
                     </div>
                 </div>
 
